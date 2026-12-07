@@ -2,7 +2,15 @@
 
 **[Entrer dans la salle](https://salle-de-jeux-louis.vercel.app)**
 
-Page d'accueil qui ouvre les quatre jeux : Trias Balambiana, Broforce: Legio Invicta, ABYSS BALL : Mare Nostrum, Bataille des Champions.
+Page d'accueil qui ouvre les cinq jeux.
+
+| Jeu | Façon | Jouer | Code |
+|---|---|---|---|
+| Bataille des Champions | mode Bataille de Super Mario (Super Nintendo) | [jouer](https://bataille-champions.vercel.app) | [dépôt](https://github.com/Louis75011/bataille-champions) |
+| Trias Balambiana | Triple Triad (Final Fantasy VIII) | [jouer](https://trias-balambiana.vercel.app) | [dépôt](https://github.com/Louis75011/trias-balambiana) |
+| Insula Chartarum | Pokémon Trading Card Game | [jouer](https://louis75011.github.io/insula-chartarum/) | [dépôt](https://github.com/Louis75011/insula-chartarum) |
+| ABYSS BALL : Mare Nostrum | Blitzball et Captain Tsubasa V | [jouer](https://abyss-ball-mare-nostrum.vercel.app) | [dépôt](https://github.com/Louis75011/abyss-ball-mare-nostrum) |
+| Broforce: Legio Invicta | Broforce | [jouer](https://broforce-legio-invicta.vercel.app) | [dépôt](https://github.com/Louis75011/broforce-legio-invicta) |
 
 ## Utiliser
 

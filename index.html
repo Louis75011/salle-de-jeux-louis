@@ -28,13 +28,13 @@
     margin: 0;
     padding: 0;
     width: 100%;
-    max-width: 1200px;
+    max-width: 1360px;
     display: grid;
     gap: 18px;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   }
   @media (min-width: 640px) and (max-width: 1099px) { ul { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { ul { grid-template-columns: repeat(4, 1fr); } }
+  @media (min-width: 1100px) { ul { grid-template-columns: repeat(5, 1fr); gap: 14px; } }
   li { display: flex; flex-direction: column; }
   .card {
     flex: 1;
@@ -79,11 +79,39 @@
 <body>
 <header>
   <h1>La salle de jeux</h1>
-  <p>Quatre jeux gratuits dans le navigateur. Choisir, jouer.</p>
+  <p>Cinq jeux gratuits dans le navigateur. Choisir, jouer.</p>
 </header>
 
 <main style="display: contents">
 <ul>
+  <li style="--accent: #8fd65a">
+    <a class="card" href="https://bataille-champions.vercel.app">
+      <svg class="art" viewBox="0 0 160 90" aria-hidden="true" shape-rendering="crispEdges">
+        <rect width="160" height="90" fill="#161226"/>
+        <g fill="#8fd65a">
+          <rect y="80" width="160" height="10"/>
+          <rect y="52" width="48" height="7"/>
+          <rect x="112" y="52" width="48" height="7"/>
+          <rect x="52" y="27" width="56" height="7"/>
+        </g>
+        <rect x="18" y="36" width="12" height="16" fill="#4a8fe7"/>
+        <rect x="130" y="36" width="12" height="16" fill="#e04b5a"/>
+        <rect x="72" y="14" width="16" height="13" fill="#c58cf2"/>
+        <rect x="74" y="18" width="4" height="4" fill="#161226"/>
+        <rect x="82" y="18" width="4" height="4" fill="#161226"/>
+        <circle cx="80" cy="66" r="7" fill="#ffd166"/>
+      </svg>
+      <div class="body">
+        <h2>Bataille des Champions</h2>
+        <p class="genre">Façon mode Bataille de Super Mario, sur Super Nintendo</p>
+        <p class="text">Frapper le dessous des plateformes pour renverser les monstres. 7 héros, 6 arènes, contre l'IA, à deux ou à distance.</p>
+        <div class="tags"><span>1 ou 2 joueurs</span><span>En ligne</span><span>Manette</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <a class="local" data-folder="bataille-champions" hidden>Copie locale</a>
+  </li></li>
+
   <li style="--accent: #f6c453">
     <a class="card" href="https://trias-balambiana.vercel.app">
       <svg class="art" viewBox="0 0 160 90" aria-hidden="true">
@@ -97,13 +125,59 @@
       </svg>
       <div class="body">
         <h2>Trias Balambiana</h2>
-        <p class="genre">Duel de cartes façon Triple Triad</p>
+        <p class="genre">Façon Triple Triad, le jeu de cartes de Final Fantasy VIII</p>
         <p class="text">100 cartes, 14 salles et 30 duellistes classés du niveau I au niveau X. Paquets, achats à l'unité et revente des doublons.</p>
         <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Tactile</span></div>
         <div class="play">Jouer</div>
       </div>
     </a>
     <a class="local" data-folder="trias-balambiana" hidden>Copie locale</a>
+  </li>
+
+  <li style="--accent: #c9a6ff">
+    <a class="card" href="https://louis75011.github.io/insula-chartarum/">
+      <svg class="art" viewBox="0 0 160 90" aria-hidden="true">
+        <rect width="160" height="90" fill="#0c4a6e"/>
+        <ellipse cx="80" cy="72" rx="66" ry="20" fill="#eab308"/>
+        <ellipse cx="80" cy="68" rx="52" ry="14" fill="#15803d"/>
+        <rect x="62" y="12" width="36" height="52" rx="5" fill="#311042" stroke="#fbbf24" stroke-width="2.5"/>
+        <path d="M80 24l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#fde68a"/>
+        <g fill="#14532d"><circle cx="40" cy="60" r="9"/><circle cx="122" cy="62" r="8"/></g>
+      </svg>
+      <div class="body">
+        <h2>Insula Chartarum</h2>
+        <p class="genre">Façon Pokémon Trading Card Game, sur Game Boy</p>
+        <p class="text">Explorer une île, défier les clubs et bâtir son deck : 54 cartes, boosters, évolutions et pièges.</p>
+        <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <a class="local" data-folder="insula-chartarum" hidden>Copie locale</a>
+  </li>
+
+  <li style="--accent: #45d6c8">
+    <a class="card" href="https://abyss-ball-mare-nostrum.vercel.app">
+      <svg class="art" viewBox="0 0 160 90" aria-hidden="true">
+        <rect width="160" height="90" fill="#063a52"/>
+        <rect y="45" width="160" height="45" fill="#042c42"/>
+        <rect y="68" width="160" height="22" fill="#031f31"/>
+        <circle cx="80" cy="45" r="30" fill="none" stroke="#45d6c8" stroke-width="2" opacity=".55"/>
+        <circle cx="80" cy="45" r="17" fill="#45d6c8"/>
+        <path d="M65 40q15 9 30 0M67 54q13-8 26 0M80 28v34" fill="none" stroke="#063a52" stroke-width="2"/>
+        <g fill="none" stroke="#bff6ef" stroke-width="1.5">
+          <circle cx="28" cy="62" r="5"/><circle cx="36" cy="42" r="3"/><circle cx="30" cy="25" r="2"/>
+          <circle cx="132" cy="56" r="4"/><circle cx="125" cy="30" r="6"/>
+        </g>
+      </svg>
+      <div class="body">
+        <h2>ABYSS BALL : Mare Nostrum</h2>
+        <p class="genre">Façon Blitzball (Final Fantasy X) et Captain Tsubasa V</p>
+        <p class="text">Sport-RPG sous l'eau : duels tactiques sur trois profondeurs, aventure, Coupe des Abysses ou match amical.</p>
+        <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <a class="local" data-folder="abyss-ball-mare-nostrum" hidden>Copie locale</a>
   </li>
 
   <li style="--accent: #ff8a5c">
@@ -124,72 +198,20 @@
       </svg>
       <div class="body">
         <h2>Broforce: Legio Invicta</h2>
-        <p class="genre">Run-and-gun 2D rétro</p>
-        <p class="text">Une légion romaine d'arcade : 8 héros, 5 niveaux et une arène de survie, décors destructibles, extraction en hélicoptère.</p>
+        <p class="genre">Façon Broforce, dans une légion romaine</p>
+        <p class="text">Run-and-gun 2D rétro : 8 héros, 5 niveaux et une arène de survie, décors destructibles, fuite en hélicoptère.</p>
         <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Tactile</span></div>
         <div class="play">Jouer</div>
       </div>
     </a>
     <a class="local" data-folder="broforce-legio-invicta" hidden>Copie locale</a>
   </li>
-
-  <li style="--accent: #45d6c8">
-    <a class="card" href="https://abyss-ball-mare-nostrum.vercel.app">
-      <svg class="art" viewBox="0 0 160 90" aria-hidden="true">
-        <rect width="160" height="90" fill="#063a52"/>
-        <rect y="45" width="160" height="45" fill="#042c42"/>
-        <rect y="68" width="160" height="22" fill="#031f31"/>
-        <circle cx="80" cy="45" r="30" fill="none" stroke="#45d6c8" stroke-width="2" opacity=".55"/>
-        <circle cx="80" cy="45" r="17" fill="#45d6c8"/>
-        <path d="M65 40q15 9 30 0M67 54q13-8 26 0M80 28v34" fill="none" stroke="#063a52" stroke-width="2"/>
-        <g fill="none" stroke="#bff6ef" stroke-width="1.5">
-          <circle cx="28" cy="62" r="5"/><circle cx="36" cy="42" r="3"/><circle cx="30" cy="25" r="2"/>
-          <circle cx="132" cy="56" r="4"/><circle cx="125" cy="30" r="6"/>
-        </g>
-      </svg>
-      <div class="body">
-        <h2>ABYSS BALL : Mare Nostrum</h2>
-        <p class="genre">Sport-RPG subaquatique 2.5D</p>
-        <p class="text">Duels tactiques sur trois strates de profondeur : aventure, Coupe des Abysses ou match amical avec 16 joueurs latins.</p>
-        <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <a class="local" data-folder="abyss-ball-mare-nostrum" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #8fd65a">
-    <a class="card" href="https://bataille-champions.vercel.app">
-      <svg class="art" viewBox="0 0 160 90" aria-hidden="true" shape-rendering="crispEdges">
-        <rect width="160" height="90" fill="#161226"/>
-        <g fill="#8fd65a">
-          <rect y="80" width="160" height="10"/>
-          <rect y="52" width="48" height="7"/>
-          <rect x="112" y="52" width="48" height="7"/>
-          <rect x="52" y="27" width="56" height="7"/>
-        </g>
-        <rect x="18" y="36" width="12" height="16" fill="#4a8fe7"/>
-        <rect x="130" y="36" width="12" height="16" fill="#e04b5a"/>
-        <rect x="72" y="14" width="16" height="13" fill="#c58cf2"/>
-        <rect x="74" y="18" width="4" height="4" fill="#161226"/>
-        <rect x="82" y="18" width="4" height="4" fill="#161226"/>
-        <circle cx="80" cy="66" r="7" fill="#ffd166"/>
-      </svg>
-      <div class="body">
-        <h2>Bataille des Champions</h2>
-        <p class="genre">Arcade de plateformes en duel, années 90</p>
-        <p class="text">Frapper le dessous des plateformes pour renverser les monstres. 7 héros, 6 arènes, contre l'IA, à deux ou à distance.</p>
-        <div class="tags"><span>1 ou 2 joueurs</span><span>En ligne</span><span>Manette</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <a class="local" data-folder="bataille-champions" hidden>Copie locale</a>
-  </li>
 </ul>
 </main>
 
 <footer>
   Manette : croix ou stick pour choisir, A pour ouvrir.<br>
+  Hommages amateurs, gratuits et non officiels, sans lien avec les éditeurs des jeux cités.<br>
   Louis Rouanet - <a href="https://arx-systema.fr">arx-systema.fr</a>
 </footer>
 
