@@ -28,10 +28,19 @@ python3 -m http.server 8080
 |---|---|---|---|
 | Choisir un jeu | flèches, Tab | croix, stick | défiler |
 | Ouvrir | Entrée | A | toucher |
+| Présentation (photos) | Tab puis Entrée | Y | toucher « Présentation » |
+| Photo suivante ou précédente | flèches | croix | glisser |
+| Fermer la présentation | Échap | B | toucher à côté |
+
+## Photos et partage
+
+- `img/<jeu>/vignette.jpg` (640x360) sur la carte, `img/<jeu>/1.jpg` à `6.jpg` (1280x720) dans la présentation, légendes dans `img/photos.js`.
+- Bandeau de partage (1200x630) : `img/partage.jpg` ici et dans chaque jeu, déclaré par les balises `og:image` de `index.html`.
+- Les messageries gardent l'aperçu en mémoire : sur Telegram, envoyer le lien à @WebpageBot pour le rafraîchir.
 
 ## Ajouter un jeu
 
-Copier un bloc `<li>` de `index.html`, puis changer l'adresse, le dessin, le texte et `data-folder`.
+Copier un bloc `<li>` de `index.html`, puis changer l'adresse, le texte, `data-folder` et `data-game`. Ajouter les photos, leurs légendes et le bandeau de partage.
 
 ## Licence
 
