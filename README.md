@@ -10,7 +10,7 @@ Page d'accueil qui ouvre les cinq jeux.
 | Trias Balambiana | Triple Triad (Final Fantasy VIII) | [jouer](https://trias-balambiana.vercel.app) | [dépôt](https://github.com/Louis75011/trias-balambiana) |
 | Insula Chartarum | Pokémon Trading Card Game | [jouer](https://insula-chartarum-bestiarium.vercel.app) | [dépôt](https://github.com/Louis75011/insula-chartarum-bestiarium) |
 | ABYSS BALL : Mare Nostrum | Blitzball et Captain Tsubasa V | [jouer](https://abyss-ball-mare-nostrum.vercel.app) | [dépôt](https://github.com/Louis75011/abyss-ball-mare-nostrum) |
-| Broforce: Legio Invicta | Broforce | [jouer](https://broforce-legio-invicta.vercel.app) | [dépôt](https://github.com/Louis75011/broforce-legio-invicta) |
+| Frater Fortis : Legio Invicta | Broforce | [jouer](https://broforce-legio-invicta.vercel.app) | [dépôt](https://github.com/Louis75011/frater-fortis-legio-invicta) |
 
 ## Utiliser
 
