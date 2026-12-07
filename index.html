@@ -67,7 +67,10 @@
     outline: none;
     box-shadow: 0 0 0 3px var(--accent), 0 14px 30px rgba(0, 0, 0, .45);
   }
-  .art { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .art { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #070b18; }
+  .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .art img + img { opacity: 0; transition: opacity .7s; }
+  .art img.on { opacity: 1; }
   .body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; }
   h2 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
   .genre { margin: 0; color: var(--accent); font-size: .85rem; font-weight: 600; }
@@ -147,7 +150,7 @@
 <ul>
   <li style="--accent: #8fd65a">
     <a class="card" href="https://bataille-champions.vercel.app">
-      <img class="art" src="img/bataille-champions/vignette.jpg" width="640" height="360" alt="">
+      <div class="art" aria-hidden="true"><img src="img/bataille-champions/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
         <h2>Bataille des Champions</h2>
         <p class="genre">Façon mode Bataille de Super Mario, sur Super Nintendo</p>
@@ -162,7 +165,7 @@
 
   <li style="--accent: #f6c453">
     <a class="card" href="https://trias-balambiana.vercel.app">
-      <img class="art" src="img/trias-balambiana/vignette.jpg" width="640" height="360" alt="">
+      <div class="art" aria-hidden="true"><img src="img/trias-balambiana/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
         <h2>Trias Balambiana</h2>
         <p class="genre">Façon Triple Triad, le jeu de cartes de Final Fantasy VIII</p>
@@ -177,7 +180,7 @@
 
   <li style="--accent: #c9a6ff">
     <a class="card" href="https://insula-chartarum-bestiarium.vercel.app">
-      <img class="art" src="img/insula-chartarum-bestiarium/vignette.jpg" width="640" height="360" alt="">
+      <div class="art" aria-hidden="true"><img src="img/insula-chartarum-bestiarium/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
         <h2>Insula Chartarum</h2>
         <p class="genre">Façon Pokémon Trading Card Game, sur Game Boy</p>
@@ -192,7 +195,7 @@
 
   <li style="--accent: #45d6c8">
     <a class="card" href="https://abyss-ball-mare-nostrum.vercel.app">
-      <img class="art" src="img/abyss-ball-mare-nostrum/vignette.jpg" width="640" height="360" alt="">
+      <div class="art" aria-hidden="true"><img src="img/abyss-ball-mare-nostrum/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
         <h2>ABYSS BALL : Mare Nostrum</h2>
         <p class="genre">Façon Blitzball (Final Fantasy X) et Captain Tsubasa V</p>
@@ -207,7 +210,7 @@
 
   <li style="--accent: #ff8a5c">
     <a class="card" href="https://frater-fortis-legio-invicta.vercel.app">
-      <img class="art" src="img/frater-fortis-legio-invicta/vignette.jpg" width="640" height="360" alt="">
+      <div class="art" aria-hidden="true"><img src="img/frater-fortis-legio-invicta/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
         <h2>Frater Fortis : Legio Invicta</h2>
         <p class="genre">Façon Broforce, dans une légion romaine</p>
@@ -301,6 +304,50 @@
     swipe_from = null;
     if (Math.abs(distance) > 40) show_photo(distance < 0 ? 1 : -1);
   });
+
+  // Slideshow on the cards: one card changes at a time, through all its pictures.
+  const slides = Array.from(document.querySelectorAll('.show')).map((button) => ({
+    folder: button.dataset.game,
+    frame: button.parentElement.querySelector('.art'),
+    count: (photos[button.dataset.game] || []).length,
+    at: 0,
+    visible: true
+  })).filter((slide) => slide.count > 1);
+
+  if ('IntersectionObserver' in window) {
+    const watcher = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      const slide = slides.find((s) => s.frame === entry.target);
+      if (slide) slide.visible = entry.isIntersecting;
+    }));
+    slides.forEach((slide) => watcher.observe(slide.frame));
+  }
+
+  function advance(slide) {
+    const next = (slide.at + 1) % slide.count;
+    const picture = new Image();
+    picture.alt = '';
+    picture.onload = () => {
+      slide.at = next;
+      slide.frame.appendChild(picture);
+      picture.getBoundingClientRect();  // start the fade from transparent
+      picture.classList.add('on');
+      setTimeout(() => {
+        while (slide.frame.children.length > 1 && slide.frame.firstElementChild !== picture) {
+          slide.frame.firstElementChild.remove();
+        }
+      }, 800);
+    };
+    picture.src = 'img/' + slide.folder + '/v' + (next + 1) + '.jpg';
+  }
+
+  if (slides.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let turn = 0;
+    setInterval(() => {
+      const slide = slides[turn % slides.length];
+      turn += 1;
+      if (!document.hidden && !viewer.open && slide.visible) advance(slide);
+    }, 700);
+  }
 
   function column_count() {
     const top = cards[0].parentElement.offsetTop;

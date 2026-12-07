@@ -5,7 +5,10 @@ window.PHOTOS = {
     "Bastion Glacé : le bloc POW renverse tous les monstres",
     "7 héros, 8 coloris et 6 arènes au choix",
     "Canopée Sauvage : le Gardien frappe sous les briques",
-    "Station Orbitale : sauts flottants en apesanteur"
+    "Station Orbitale : sauts flottants en apesanteur",
+    "Capture du drapeau : J1 file avec le drapeau rubis",
+    "Défense de zone : un coup sous la brique étourdit",
+    "Modes en équipe : 1 contre 1 ou 2 contre 2"
   ],
   "trias-balambiana": [
     "Duel contre Domina Cor : Identique puis Combo !",
@@ -13,7 +16,10 @@ window.PHOTOS = {
     "Au Mercatus, revendez vos cartes en double",
     "Écran titre : reprendre, recommencer ou jouer à deux",
     "Duel au Havre : bestiaire et règle Élémentaire",
-    "Le Havre des Pêcheurs et ses trois duellistes"
+    "Le Havre des Pêcheurs et ses trois duellistes",
+    "Victoire : choisissez les cartes à emporter",
+    "Mes Cartes : l'album de 100 cartes et le deck actif",
+    "La Sorcière Edea vous attend au Sanctuarium"
   ],
   "insula-chartarum-bestiarium": [
     "Invocation ! Pyrodraco répond à votre appel",
@@ -21,7 +27,10 @@ window.PHOTOS = {
     "Au port d'Insula Prima, entre navires et duellistes",
     "Le Bestiaire : 67 cartes à collectionner",
     "L'église Sainte-Marie et l'abbé Benoît",
-    "Au pied de la Citadelle, encore verrouillée"
+    "Au pied de la Citadelle, encore verrouillée",
+    "Face à l'Empereur Draconis et son Rex Imperator",
+    "Au Négoce : un booster au tirage exceptionnel",
+    "Insula Ultima, le Deuxième Monde et ses duellistes"
   ],
   "abyss-ball-mare-nostrum": [
     "Tir au but dans l'arène sphérique, puissance 27",
@@ -29,7 +38,10 @@ window.PHOTOS = {
     "Rencontre ! Tirer, dribbler, passer ou technique spéciale",
     "Aventure, Coupe des Abysses, match amical et vestiaire",
     "But de Cassius face aux Spectres de Parthénope",
-    "Mercato : dix recrues à engager en Deniers"
+    "Mercato : dix recrues à engager en Deniers",
+    "Ballon repoussé : suivez la flèche jusqu'au rebond",
+    "Alerte cage : capter, repousser ou Arrêt Léviathan",
+    "Mode Aventure : six chapitres jusqu'au Trône de Neptune"
   ],
   "frater-fortis-legio-invicta": [
     "Fornax Vulcani à deux : foudre, flammes et explosions",
@@ -37,6 +49,9 @@ window.PHOTOS = {
     "Boss : Kassandrum la Timp vous barre la route",
     "Extraction : pilotez l'hélico au-dessus de la jungle",
     "Vallum Ferreum : à l'assaut du bastion en duo",
-    "Codex Militaris : les héros et leurs techniques"
+    "Codex Militaris : les héros et leurs techniques",
+    "Défense de zone à 2 contre 2 : la zone est disputée",
+    "Capture du drapeau sur le Pons : les deux drapeaux filent",
+    "Fornax : Luigus ramène le drapeau, Super Marius couvre"
   ]
 };

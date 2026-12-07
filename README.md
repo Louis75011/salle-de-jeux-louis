@@ -34,7 +34,8 @@ python3 -m http.server 8080
 
 ## Photos et partage
 
-- `img/<jeu>/vignette.jpg` (640x360) sur la carte, `img/<jeu>/1.jpg` à `6.jpg` (1280x720) dans la présentation, légendes dans `img/photos.js`.
+- `img/<jeu>/vignette.jpg` (640x360) ouvre la carte, puis `v1.jpg`, `v2.jpg`, ... (480x270) y défilent en fondu, une carte à la fois (immobiles si le système demande moins d'animations).
+- `img/<jeu>/1.jpg`, `2.jpg`, ... (1280x720) dans la présentation, légendes dans `img/photos.js` : leur nombre fixe celui des photos.
 - Bandeau de partage (1200x630) : `img/partage.jpg` ici et dans chaque jeu, déclaré par les balises `og:image` de `index.html`.
 - Les messageries gardent l'aperçu en mémoire : sur Telegram, envoyer le lien à @WebpageBot pour le rafraîchir.
 
