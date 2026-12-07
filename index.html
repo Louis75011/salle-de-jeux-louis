@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>La salle de jeux de Louis</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3af21'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%230b1020'/%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; --ink: #eef1fb; --soft: #a9b2d0; --bg: #0b1020; --panel: #141b33; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(circle at 50% -10%, #23306b 0, var(--bg) 60%) fixed var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 20px 32px;
+  }
+  header { text-align: center; margin-bottom: 20px; }
+  h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: .02em; }
+  header p { margin: 6px 0 0; color: var(--soft); }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 1200px;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  @media (min-width: 640px) and (max-width: 1099px) { ul { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { ul { grid-template-columns: repeat(4, 1fr); } }
+  li { display: flex; flex-direction: column; }
+  .card {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--panel);
+    border: 3px solid #26305a;
+    border-radius: 16px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform .15s, border-color .15s;
+  }
+  .card:hover, .card:focus-visible {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent), 0 14px 30px rgba(0, 0, 0, .45);
+  }
+  .art { display: block; width: 100%; aspect-ratio: 16 / 9; }
+  .body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; }
+  h2 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+  .genre { margin: 0; color: var(--accent); font-size: .85rem; font-weight: 600; }
+  .text { margin: 0; color: var(--soft); font-size: .93rem; line-height: 1.45; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .tags span { font-size: .75rem; padding: 3px 8px; border-radius: 99px; background: #222b50; }
+  .play {
+    margin-top: 6px;
+    padding: 9px;
+    text-align: center;
+    font-weight: 700;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #0b1020;
+  }
+  .local { align-self: center; margin-top: 10px; color: var(--soft); font-size: .8rem; }
+  footer { margin-top: 24px; color: var(--soft); font-size: .85rem; text-align: center; }
+  footer a { color: inherit; }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>La salle de jeux</h1>
+  <p>Quatre jeux gratuits dans le navigateur. Choisir, jouer.</p>
+</header>
+
+<main style="display: contents">
+<ul>
+  <li style="--accent: #f6c453">
+    <a class="card" href="https://trias-balambiana.vercel.app">
+      <svg class="art" viewBox="0 0 160 90" aria-hidden="true">
+        <rect width="160" height="90" fill="#2b1d4a"/>
+        <g stroke="#f6c453" stroke-width="2">
+          <rect x="34" y="20" width="32" height="46" rx="4" fill="#4a6fd1" transform="rotate(-14 50 43)"/>
+          <rect x="64" y="15" width="32" height="46" rx="4" fill="#efe6cc"/>
+          <rect x="94" y="20" width="32" height="46" rx="4" fill="#c6455b" transform="rotate(14 110 43)"/>
+        </g>
+        <path d="M80 24l4 9 10 1-8 7 3 10-9-5-9 5 3-10-8-7 10-1z" fill="#f6c453"/>
+      </svg>
+      <div class="body">
+        <h2>Trias Balambiana</h2>
+        <p class="genre">Duel de cartes façon Triple Triad</p>
+        <p class="text">100 cartes, 14 salles et 30 duellistes classés du niveau I au niveau X. Paquets, achats à l'unité et revente des doublons.</p>
+        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <a class="local" data-folder="trias-balambiana" hidden>Copie locale</a>
+  </li>
+
+  <li style="--accent: #ff8a5c">
+    <a class="card" href="https://broforce-legio-invicta.vercel.app">
+      <svg class="art" viewBox="0 0 160 90" aria-hidden="true" shape-rendering="crispEdges">
+        <rect width="160" height="90" fill="#09183b"/>
+        <rect y="72" width="160" height="18" fill="#5a3a22"/>
+        <rect x="68" y="14" width="24" height="10" fill="#c82333"/>
+        <rect x="56" y="24" width="48" height="14" fill="#f3af21"/>
+        <rect x="56" y="38" width="8" height="18" fill="#f3af21"/>
+        <rect x="96" y="38" width="8" height="18" fill="#f3af21"/>
+        <rect x="64" y="38" width="32" height="22" fill="#f1c27d"/>
+        <rect x="68" y="44" width="6" height="6" fill="#09183b"/>
+        <rect x="86" y="44" width="6" height="6" fill="#09183b"/>
+        <rect x="52" y="60" width="56" height="12" fill="#c82333"/>
+        <rect x="112" y="58" width="26" height="5" fill="#ff8a5c"/>
+        <rect x="142" y="58" width="8" height="5" fill="#ffd166"/>
+      </svg>
+      <div class="body">
+        <h2>Broforce: Legio Invicta</h2>
+        <p class="genre">Run-and-gun 2D rétro</p>
+        <p class="text">Une légion romaine d'arcade : 8 héros, 5 niveaux et une arène de survie, décors destructibles, extraction en hélicoptère.</p>
+        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <a class="local" data-folder="broforce-legio-invicta" hidden>Copie locale</a>
+  </li>
+
+  <li style="--accent: #45d6c8">
+    <a class="card" href="https://abyss-ball-mare-nostrum.vercel.app">
+      <svg class="art" viewBox="0 0 160 90" aria-hidden="true">
+        <rect width="160" height="90" fill="#063a52"/>
+        <rect y="45" width="160" height="45" fill="#042c42"/>
+        <rect y="68" width="160" height="22" fill="#031f31"/>
+        <circle cx="80" cy="45" r="30" fill="none" stroke="#45d6c8" stroke-width="2" opacity=".55"/>
+        <circle cx="80" cy="45" r="17" fill="#45d6c8"/>
+        <path d="M65 40q15 9 30 0M67 54q13-8 26 0M80 28v34" fill="none" stroke="#063a52" stroke-width="2"/>
+        <g fill="none" stroke="#bff6ef" stroke-width="1.5">
+          <circle cx="28" cy="62" r="5"/><circle cx="36" cy="42" r="3"/><circle cx="30" cy="25" r="2"/>
+          <circle cx="132" cy="56" r="4"/><circle cx="125" cy="30" r="6"/>
+        </g>
+      </svg>
+      <div class="body">
+        <h2>ABYSS BALL : Mare Nostrum</h2>
+        <p class="genre">Sport-RPG subaquatique 2.5D</p>
+        <p class="text">Duels tactiques sur trois strates de profondeur : aventure, Coupe des Abysses ou match amical avec 16 joueurs latins.</p>
+        <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <a class="local" data-folder="abyss-ball-mare-nostrum" hidden>Copie locale</a>
+  </li>
+
+  <li style="--accent: #8fd65a">
+    <a class="card" href="https://bataille-champions.vercel.app">
+      <svg class="art" viewBox="0 0 160 90" aria-hidden="true" shape-rendering="crispEdges">
+        <rect width="160" height="90" fill="#161226"/>
+        <g fill="#8fd65a">
+          <rect y="80" width="160" height="10"/>
+          <rect y="52" width="48" height="7"/>
+          <rect x="112" y="52" width="48" height="7"/>
+          <rect x="52" y="27" width="56" height="7"/>
+        </g>
+        <rect x="18" y="36" width="12" height="16" fill="#4a8fe7"/>
+        <rect x="130" y="36" width="12" height="16" fill="#e04b5a"/>
+        <rect x="72" y="14" width="16" height="13" fill="#c58cf2"/>
+        <rect x="74" y="18" width="4" height="4" fill="#161226"/>
+        <rect x="82" y="18" width="4" height="4" fill="#161226"/>
+        <circle cx="80" cy="66" r="7" fill="#ffd166"/>
+      </svg>
+      <div class="body">
+        <h2>Bataille des Champions</h2>
+        <p class="genre">Arcade de plateformes en duel, années 90</p>
+        <p class="text">Frapper le dessous des plateformes pour renverser les monstres. 7 héros, 6 arènes, contre l'IA, à deux ou à distance.</p>
+        <div class="tags"><span>1 ou 2 joueurs</span><span>En ligne</span><span>Manette</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <a class="local" data-folder="bataille-champions" hidden>Copie locale</a>
+  </li>
+</ul>
+</main>
+
+<footer>
+  Manette : croix ou stick pour choisir, A pour ouvrir.<br>
+  Louis Rouanet - <a href="https://arx-systema.fr">arx-systema.fr</a>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  const cards = Array.from(document.querySelectorAll('.card'));
+
+  // Opened from disk: offer the sibling folders as offline copies.
+  if (location.protocol === 'file:') {
+    document.querySelectorAll('.local').forEach((link) => {
+      link.href = '../' + link.dataset.folder + '/index.html';
+      link.hidden = false;
+    });
+  }
+
+  function column_count() {
+    const top = cards[0].parentElement.offsetTop;
+    return cards.filter((card) => card.parentElement.offsetTop === top).length;
+  }
+
+  function move(step) {
+    const index = cards.indexOf(document.activeElement);
+    const next = index < 0 ? 0 : (index + step + cards.length) % cards.length;
+    cards[next].focus();
+  }
+
+  const KEY_STEPS = {
+    ArrowLeft: () => -1,
+    ArrowRight: () => 1,
+    ArrowUp: () => -column_count(),
+    ArrowDown: () => column_count()
+  };
+
+  window.addEventListener('keydown', (event) => {
+    const step = KEY_STEPS[event.key];
+    if (!step || event.altKey || event.ctrlKey || event.metaKey) return;
+    // On a single row, up and down keep their scrolling role.
+    if ((event.key === 'ArrowUp' || event.key === 'ArrowDown') && column_count() === cards.length) return;
+    event.preventDefault();
+    move(step());
+  });
+
+  // Buttons already held when the page appears are ignored.
+  let previous = null;
+
+  function poll() {
+    requestAnimationFrame(poll);
+    const pads = Array.from(navigator.getGamepads ? navigator.getGamepads() : [])
+      .filter((pad) => pad && pad.connected);
+    if (!pads.length) {
+      previous = null;
+      return;
+    }
+    const button = (i) => pads.some((pad) => pad.buttons[i] && pad.buttons[i].pressed);
+    const axis = (i, sign) => pads.some((pad) => pad.axes[i] * sign > 0.6);
+    const state = {
+      ArrowLeft: button(14) || axis(0, -1),
+      ArrowRight: button(15) || axis(0, 1),
+      ArrowUp: button(12) || axis(1, -1),
+      ArrowDown: button(13) || axis(1, 1),
+      ok: button(0)
+    };
+    if (previous) {
+      Object.keys(KEY_STEPS).forEach((key) => {
+        if (state[key] && !previous[key]) move(KEY_STEPS[key]());
+      });
+      if (state.ok && !previous.ok && cards.includes(document.activeElement)) {
+        document.activeElement.click();
+      }
+    }
+    previous = state;
+  }
+
+  window.addEventListener('pageshow', () => { previous = null; });
+  cards[0].focus({ preventScroll: true });
+  requestAnimationFrame(poll);
+})();
+</script>
+</body>
+</html>
