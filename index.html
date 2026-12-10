@@ -186,8 +186,16 @@
   .bar a { background: var(--accent); border-color: var(--accent); color: #0b1020; }
   .bar :focus-visible { outline: 3px solid var(--ink); }
   .local { align-self: center; margin-top: 10px; color: var(--soft); font-size: .8rem; }
-  footer { margin-top: 24px; color: var(--soft); font-size: .85rem; text-align: center; }
+  footer { margin-top: 48px; padding-bottom: 12px; color: var(--soft); font-size: .85rem; text-align: center; }
   footer a { color: inherit; }
+  footer .signature { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  footer .signature strong { color: var(--ink); font-size: 1rem; }
+  footer .site {
+    padding: 6px 14px; font-size: .85rem; color: var(--ink); background: #222b50;
+    border: 2px solid #3a4576; border-radius: 999px; text-decoration: none;
+  }
+  footer .site:hover, footer .site:focus-visible { border-color: #f3af21; outline: none; }
+  footer .site:focus-visible { outline: 3px solid var(--ink); }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
 </head>
@@ -205,7 +213,7 @@
       <div class="art" aria-hidden="true"><img src="img/bataille-champions/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
         <h2>Bataille des Champions</h2>
-        <p class="genre">Façon mode Bataille de Super Mario, sur Super Nintendo</p>
+        <p class="genre">Simili du mode Bataille de Super Mario, sur Super Nintendo</p>
         <p class="text">Frapper le dessous des plateformes pour renverser les monstres. 7 héros, 6 arènes, contre l'IA, à deux ou à distance.</p>
         <div class="tags"><span>1 ou 2 joueurs</span><span>En ligne</span><span>Manette</span><span>Tactile</span></div>
         <div class="play">Jouer</div>
@@ -220,7 +228,7 @@
       <div class="art" aria-hidden="true"><img src="img/frater-fortis-legio-invicta/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
         <h2>Frater Fortis : Legio Invicta</h2>
-        <p class="genre">Façon Broforce, dans une légion romaine</p>
+        <p class="genre">Simili de Broforce, dans une légion romaine</p>
         <p class="text">Run-and-gun 2D rétro : 8 héros, 5 niveaux et une arène de survie, décors destructibles, fuite en hélicoptère.</p>
         <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Tactile</span></div>
         <div class="play">Jouer</div>
@@ -235,7 +243,7 @@
       <div class="art" aria-hidden="true"><img src="img/cursus-honorum-ludus-insidiarum/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
         <h2>Cursus Honorum : Ludus Insidiarum</h2>
-        <p class="genre">Simili de Ultimate Chicken Horse, dans la Rome des honneurs</p>
+        <p class="genre">Simili d'Ultimate Chicken Horse, dans la Rome des honneurs</p>
         <p class="text">Poser pièges et ponts à tour de rôle, puis courir au drapeau. Un arbre de six niveaux, des IA à trois niveaux, jusqu'à quatre joueurs sur un écran.</p>
         <div class="tags"><span>1 à 4 joueurs</span><span>Manette</span><span>Clavier</span></div>
         <div class="play">Jouer</div>
@@ -265,7 +273,7 @@
       <div class="art" aria-hidden="true"><img src="img/trias-balambiana/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
         <h2>Trias Balambiana</h2>
-        <p class="genre">Façon Triple Triad, le jeu de cartes de Final Fantasy VIII</p>
+        <p class="genre">Simili de Triple Triad, le jeu de cartes de Final Fantasy VIII</p>
         <p class="text">100 cartes, 14 salles et 30 duellistes classés du niveau I au niveau X. Paquets, achats à l'unité et revente des doublons.</p>
         <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Tactile</span></div>
         <div class="play">Jouer</div>
@@ -280,7 +288,7 @@
       <div class="art" aria-hidden="true"><img src="img/abyss-ball-mare-nostrum/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
         <h2>ABYSS BALL : Mare Nostrum</h2>
-        <p class="genre">Façon Blitzball (Final Fantasy X) et Captain Tsubasa V</p>
+        <p class="genre">Simili de Blitzball (Final Fantasy X) et Captain Tsubasa V</p>
         <p class="text">Sport-RPG sous l'eau : duels tactiques sur trois profondeurs, aventure, Coupe des Abysses ou match amical.</p>
         <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
         <div class="play">Jouer</div>
@@ -295,7 +303,7 @@
       <div class="art" aria-hidden="true"><img src="img/insula-chartarum-bestiarium/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
         <h2>Insula Chartarum</h2>
-        <p class="genre">Façon Pokémon Trading Card Game, sur Game Boy</p>
+        <p class="genre">Simili de Pokémon Trading Card Game, sur Game Boy</p>
         <p class="text">Explorer deux mondes, défier 31 duellistes et bâtir son deck : 67 cartes, boosters, port et église.</p>
         <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
         <div class="play">Jouer</div>
@@ -310,7 +318,10 @@
 <footer>
   Manette : croix ou stick pour choisir, A pour jouer, Y pour la présentation, X pour l'affichage.<br>
   Hommages amateurs, gratuits et non officiels, sans lien avec les éditeurs des jeux cités.<br>
-  Louis Rouanet - <a href="https://arx-systema.fr">arx-systema.fr</a>
+  <div class="signature">
+    <a class="site" href="https://arx-systema.fr">arx-systema.fr</a>
+    <strong>Louis Rouanet</strong>
+  </div>
 </footer>
 
 <dialog id="viewer" aria-labelledby="viewer-title">
