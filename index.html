@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1020">
 <title>La salle de jeux de Louis</title>
-<meta name="description" content="Cinq jeux gratuits dans le navigateur : choisir, jouer. Clavier, manette ou tactile.">
+<meta name="description" content="Six jeux gratuits dans le navigateur : choisir, jouer. Clavier, manette ou tactile.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="La salle de jeux">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="La salle de jeux de Louis">
-<meta property="og:description" content="Cinq jeux gratuits dans le navigateur : choisir, jouer. Clavier, manette ou tactile.">
+<meta property="og:description" content="Six jeux gratuits dans le navigateur : choisir, jouer. Clavier, manette ou tactile.">
 <meta property="og:url" content="https://salle-de-jeux-louis.vercel.app/">
 <meta property="og:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -46,8 +46,38 @@
     gap: 18px;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   }
-  @media (min-width: 640px) and (max-width: 1099px) { ul { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1100px) { ul { grid-template-columns: repeat(5, 1fr); gap: 14px; } }
+  /* Affichage complet : trois colonnes sur deux rangées, deux sur tablette, une sur téléphone */
+  ul { max-width: 1260px; }
+  @media (min-width: 640px) and (max-width: 999px) { ul { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { ul { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
+
+  /* Affichage compact (réglage) : six cartes sur une rangée, les autres s'estompent au survol,
+     le texte apparaît sur l'image. */
+  .mode {
+    margin-top: 10px; padding: 6px 14px; font: inherit; font-size: .85rem;
+    color: var(--ink); background: #222b50; border: 2px solid #3a4576; border-radius: 999px; cursor: pointer;
+  }
+  .mode[aria-pressed="true"] { border-color: #f3af21; }
+  .mode:focus-visible { outline: 3px solid var(--ink); }
+  @media (max-width: 639px) { .mode { display: none; } }
+  body.compact ul { max-width: 1560px; }
+  @media (min-width: 640px) and (max-width: 1199px) { body.compact ul { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1200px) { body.compact ul { grid-template-columns: repeat(6, 1fr); gap: 12px; } }
+  body.compact h2 { font-size: 1.02rem; }
+  body.compact .genre { font-size: .78rem; }
+  body.compact .card { position: relative; }
+  body.compact ul:has(.card:hover) li:not(:hover) .card { filter: grayscale(.85) brightness(.7); }
+  body.compact ul:has(.card:hover) li:not(:hover) .show { opacity: .45; }
+  @media (hover: hover) and (min-width: 640px) {
+    body.compact .body .text {
+      position: absolute; left: 0; right: 0; top: 0; margin: 0;
+      aspect-ratio: 16 / 9; padding: 12px 14px; overflow: hidden;
+      background: rgba(7, 11, 24, .9); color: var(--ink); font-size: .84rem; line-height: 1.4;
+      opacity: 0; transition: opacity .18s; pointer-events: none;
+    }
+    body.compact .card:hover .text, body.compact .card:focus-visible .text { opacity: 1; }
+    body.compact .tags { display: none; }
+  }
   li { display: flex; flex-direction: column; }
   .card {
     flex: 1;
@@ -143,7 +173,8 @@
 <body>
 <header>
   <h1>La salle de jeux</h1>
-  <p>Cinq jeux gratuits dans le navigateur. Choisir, jouer.</p>
+  <p>Six jeux gratuits dans le navigateur. Choisir, jouer.</p>
+  <button type="button" class="mode" id="mode" aria-pressed="false">Affichage : complet</button>
 </header>
 
 <main style="display: contents">
@@ -222,11 +253,26 @@
     <button type="button" class="show" data-game="frater-fortis-legio-invicta" aria-haspopup="dialog" aria-label="Présentation de Frater Fortis : Legio Invicta">Présentation</button>
     <a class="local" data-folder="frater-fortis-legio-invicta" hidden>Copie locale</a>
   </li>
+
+  <li style="--accent: #ee6c8a">
+    <a class="card" href="https://cursus-honorum-ludus-insidiarum.vercel.app">
+      <div class="art" aria-hidden="true"><img src="img/cursus-honorum-ludus-insidiarum/vignette.jpg" width="640" height="360" alt=""></div>
+      <div class="body">
+        <h2>Cursus Honorum : Ludus Insidiarum</h2>
+        <p class="genre">Simili de Ultimate Chicken Horse, dans la Rome des honneurs</p>
+        <p class="text">Poser pièges et ponts à tour de rôle, puis courir au drapeau. Un arbre de six niveaux, des IA à trois niveaux, jusqu'à quatre joueurs sur un écran.</p>
+        <div class="tags"><span>1 à 4 joueurs</span><span>Manette</span><span>Clavier</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <button type="button" class="show" data-game="cursus-honorum-ludus-insidiarum" aria-haspopup="dialog" aria-label="Présentation de Cursus Honorum : Ludus Insidiarum">Présentation</button>
+    <a class="local" data-folder="cursus-honorum-ludus-insidiarum" hidden>Copie locale</a>
+  </li>
 </ul>
 </main>
 
 <footer>
-  Manette : croix ou stick pour choisir, A pour jouer, Y pour la présentation.<br>
+  Manette : croix ou stick pour choisir, A pour jouer, Y pour la présentation, X pour l'affichage.<br>
   Hommages amateurs, gratuits et non officiels, sans lien avec les éditeurs des jeux cités.<br>
   Louis Rouanet - <a href="https://arx-systema.fr">arx-systema.fr</a>
 </footer>
@@ -349,6 +395,23 @@
     }, 700);
   }
 
+  // Display setting: full cards (default) or compact row. Remembered in this browser.
+  const mode = document.getElementById('mode');
+  const MODE_KEY = 'salle_affichage';
+
+  function set_mode(compact) {
+    document.body.classList.toggle('compact', compact);
+    mode.setAttribute('aria-pressed', String(compact));
+    mode.textContent = compact ? 'Affichage : compact' : 'Affichage : complet';
+  }
+
+  try { set_mode(localStorage.getItem(MODE_KEY) === 'compact'); } catch (error) { set_mode(false); }
+  mode.addEventListener('click', () => {
+    const compact = !document.body.classList.contains('compact');
+    set_mode(compact);
+    try { localStorage.setItem(MODE_KEY, compact ? 'compact' : 'complet'); } catch (error) { /* private mode */ }
+  });
+
   function column_count() {
     const top = cards[0].parentElement.offsetTop;
     return cards.filter((card) => card.parentElement.offsetTop === top).length;
@@ -403,7 +466,8 @@
       ArrowDown: button(13) || axis(1, 1),
       ok: button(0),
       back: button(1),
-      info: button(3)
+      info: button(3),
+      mode: button(2)
     };
     const pressed = (key) => previous && state[key] && !previous[key];
     if (viewer.open) {
@@ -412,6 +476,7 @@
       if (pressed('ok')) document.getElementById('play').click();
       else if (pressed('back') || pressed('info')) viewer.close();
     } else if (previous) {
+      if (pressed('mode')) mode.click();
       // From a presentation button, the cross still moves between cards.
       if (document.activeElement && document.activeElement.classList.contains('show')) {
         if (pressed('ok')) { open_viewer(document.activeElement); previous = state; return; }

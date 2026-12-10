@@ -2,7 +2,7 @@
 
 **[Entrer dans la salle](https://salle-de-jeux-louis.vercel.app)**
 
-Page d'accueil qui ouvre les cinq jeux.
+Page d'accueil qui ouvre les six jeux. Affichage complet (grille de trois colonnes sur deux rangées) ou compact (une rangée, texte au survol), au choix par le bouton « Affichage » en haut de page ; le réglage est gardé dans le navigateur.
 
 | Jeu | Façon | Jouer | Code |
 |---|---|---|---|
@@ -11,6 +11,7 @@ Page d'accueil qui ouvre les cinq jeux.
 | Insula Chartarum | Pokémon Trading Card Game | [jouer](https://insula-chartarum-bestiarium.vercel.app) | [dépôt](https://github.com/Louis75011/insula-chartarum-bestiarium) |
 | ABYSS BALL : Mare Nostrum | Blitzball et Captain Tsubasa V | [jouer](https://abyss-ball-mare-nostrum.vercel.app) | [dépôt](https://github.com/Louis75011/abyss-ball-mare-nostrum) |
 | Frater Fortis : Legio Invicta | Broforce | [jouer](https://frater-fortis-legio-invicta.vercel.app) | [dépôt](https://github.com/Louis75011/frater-fortis-legio-invicta) |
+| Cursus Honorum : Ludus Insidiarum | Ultimate Chicken Horse | [jouer](https://cursus-honorum-ludus-insidiarum.vercel.app) | [dépôt](https://github.com/Louis75011/cursus-honorum-ludus-insidiarum) |
 
 ## Utiliser
 
@@ -31,6 +32,7 @@ python3 -m http.server 8080
 | Présentation (photos) | Tab puis Entrée | Y | toucher « Présentation » |
 | Photo suivante ou précédente | flèches | croix | glisser |
 | Fermer la présentation | Échap | B | toucher à côté |
+| Affichage complet ou compact | bouton « Affichage » | X | bouton « Affichage » (écran large) |
 
 ## Photos et partage
 

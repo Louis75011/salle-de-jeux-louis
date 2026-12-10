@@ -53,5 +53,16 @@ window.PHOTOS = {
     "Défense de zone à 2 contre 2 : la zone est disputée",
     "Capture du drapeau sur le Pons : les deux drapeaux filent",
     "Fornax : Luigus ramène le drapeau, Super Marius couvre"
+  ],
+  "cursus-honorum-ludus-insidiarum": [
+    "Écran titre : Cursus Honorum, jusqu'à quatre joueurs",
+    "L'arbre des honneurs : sautez sur un portail pour entrer",
+    "Les cartes : un objet chacun, pont, ressort ou baliste",
+    "À la pose : tous placent leur objet en même temps",
+    "Au Colisée, la course au drapeau est lancée",
+    "Bilan de manche : drapeau, pièges et points",
+    "Le vestiaire : personnage, tunique, cape et couvre-chef",
+    "Le Cursus Honorum : six drapeaux étagés, le dernier niveau",
+    "Réglages de la partie : joueurs, manettes, IA et équipes"
   ]
 };
