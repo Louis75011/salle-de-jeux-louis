@@ -64,5 +64,16 @@ window.PHOTOS = {
     "Le vestiaire : personnage, tunique, cape et couvre-chef",
     "Le Cursus Honorum : six drapeaux étagés, le dernier niveau",
     "Réglages de la partie : joueurs, manettes, IA et équipes"
+  ],
+  "turris-invicta": [
+    "Écran titre : Les Archers du Rempart, simili de TowerFall Ascension",
+    "Réglages de l'Aventure : solo, compagnon IA ou coopération",
+    "Étage 1 : trois flèches au carquois, l'arène n'a pas de bords",
+    "Étage 3 : plateformes, rebond sur les murs et esquive",
+    "Étage 5 : le premier boss du rempart",
+    "Étage 8 : flèches spéciales et ennemis en nombre",
+    "Duel en faible gravité : l'une des six variantes",
+    "L'armurerie : héros, tenues et améliorations contre des écus",
+    "Étage 10 en coopération : le dernier assaut"
   ]
 };

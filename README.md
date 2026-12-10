@@ -2,7 +2,7 @@
 
 **[Entrer dans la salle](https://salle-de-jeux-louis.vercel.app)**
 
-Page d'accueil qui ouvre les six jeux. Affichage complet (grille de trois colonnes sur deux rangées) ou compact (une rangée, texte au survol), au choix par le bouton « Affichage » en haut de page ; le réglage est gardé dans le navigateur.
+Page d'accueil qui ouvre les sept jeux. Affichage complet (trois colonnes sur deux rangées, le septième jeu en bandeau sur la dernière) ou compact (quatre cartes puis trois, centrées, texte au survol). Les images de chaque carte défilent en fondu, une carte après l'autre, chacune changeant toutes les deux secondes, au choix par le bouton « Affichage » en haut de page ; le réglage est gardé dans le navigateur.
 
 | Jeu | Façon | Jouer | Code |
 |---|---|---|---|
@@ -12,6 +12,7 @@ Page d'accueil qui ouvre les six jeux. Affichage complet (grille de trois colonn
 | ABYSS BALL : Mare Nostrum | Blitzball et Captain Tsubasa V | [jouer](https://abyss-ball-mare-nostrum.vercel.app) | [dépôt](https://github.com/Louis75011/abyss-ball-mare-nostrum) |
 | Frater Fortis : Legio Invicta | Broforce | [jouer](https://frater-fortis-legio-invicta.vercel.app) | [dépôt](https://github.com/Louis75011/frater-fortis-legio-invicta) |
 | Cursus Honorum : Ludus Insidiarum | Ultimate Chicken Horse | [jouer](https://cursus-honorum-ludus-insidiarum.vercel.app) | [dépôt](https://github.com/Louis75011/cursus-honorum-ludus-insidiarum) |
+| Turris Invicta : Les Archers du Rempart | TowerFall Ascension | [jouer](https://turris-invicta.vercel.app) | [dépôt](https://github.com/Louis75011/turris-invicta) |
 
 ## Utiliser
 
