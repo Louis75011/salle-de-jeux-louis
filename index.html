@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0b1020">
 <title>La salle de jeux de Louis</title>
-<meta name="description" content="Sept jeux gratuits dans le navigateur : choisir, jouer. Clavier, manette ou tactile.">
+<meta name="description" content="Jeux gratuits dans le navigateur : choisir, jouer. Clavier, manette ou tactile.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="La salle de jeux">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="La salle de jeux de Louis">
-<meta property="og:description" content="Sept jeux gratuits dans le navigateur : choisir, jouer. Clavier, manette ou tactile.">
+<meta property="og:description" content="Jeux gratuits dans le navigateur : choisir, jouer. Clavier, manette ou tactile.">
 <meta property="og:url" content="https://salle-de-jeux-louis.vercel.app/">
 <meta property="og:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -50,14 +50,14 @@
   ul { max-width: 1260px; }
   @media (min-width: 640px) and (max-width: 999px) { ul { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1000px) { ul { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
-  /* Sept cartes : la septième occupe toute la dernière rangée, en bandeau (image à gauche, texte à droite) */
+  /* Sept cartes : le premier jeu occupe toute la première rangée, en bandeau (image à gauche, texte à droite) */
   @media (min-width: 640px) {
-    li:last-child:nth-child(odd) { grid-column: 1 / -1; }
-    li:last-child:nth-child(odd) .card { flex-direction: row; }
-    li:last-child:nth-child(odd) .art { width: 50%; aspect-ratio: auto; min-height: 100%; flex: none; }
-    li:last-child:nth-child(odd) .body { justify-content: center; padding: 20px 28px; }
-    li:last-child:nth-child(odd) h2 { font-size: 1.5rem; }
-    li:last-child:nth-child(odd) .text { font-size: 1rem; }
+    li:first-child { grid-column: 1 / -1; }
+    li:first-child .card { flex-direction: row; }
+    li:first-child .art { width: 50%; aspect-ratio: auto; min-height: 100%; flex: none; }
+    li:first-child .body { justify-content: center; padding: 20px 28px; }
+    li:first-child h2 { font-size: 1.5rem; }
+    li:first-child .text { font-size: 1rem; }
   }
 
   /* Affichage compact (réglage) : sept cartes (quatre puis trois, centrées), les autres s'estompent au survol,
@@ -76,14 +76,14 @@
     body.compact li { grid-column: span 2; }
     body.compact li:nth-child(5) { grid-column: 2 / span 2; }
   }
-  /* En compact la septième redevient une carte ordinaire (sélecteurs plus précis que ceux du bandeau) */
-  body.compact ul > li:last-child:nth-child(odd) { grid-column: auto; }
-  body.compact ul > li:last-child:nth-child(odd) .card { flex-direction: column; }
-  body.compact ul > li:last-child:nth-child(odd) .art { width: 100%; aspect-ratio: 16 / 9; min-height: 0; }
-  body.compact ul > li:last-child:nth-child(odd) .body { padding: 14px 16px 16px; }
-  body.compact ul > li:last-child:nth-child(odd) h2 { font-size: 1.02rem; }
-  @media (min-width: 640px) and (max-width: 1199px) { body.compact ul > li:last-child:nth-child(odd) { grid-column: 2; } }
-  @media (min-width: 1200px) { body.compact ul > li:last-child:nth-child(odd) { grid-column: span 2; } }
+  /* En compact le premier redevient une carte ordinaire (sélecteurs plus précis que ceux du bandeau) */
+  body.compact ul > li:first-child { grid-column: auto; }
+  body.compact ul > li:first-child .card { flex-direction: column; }
+  body.compact ul > li:first-child .art { width: 100%; aspect-ratio: 16 / 9; min-height: 0; }
+  body.compact ul > li:first-child .body { padding: 14px 16px 16px; }
+  body.compact ul > li:first-child h2 { font-size: 1.02rem; }
+  @media (min-width: 640px) and (max-width: 1199px) { body.compact ul > li:last-child { grid-column: 2; } }
+  @media (min-width: 1200px) { body.compact ul > li:first-child { grid-column: span 2; } }
   body.compact h2 { font-size: 1.02rem; }
   body.compact .genre { font-size: .78rem; }
   body.compact .card { position: relative; }
@@ -194,7 +194,7 @@
 <body>
 <header>
   <h1>La salle de jeux</h1>
-  <p>Sept jeux gratuits dans le navigateur. Choisir, jouer.</p>
+  <p>Jeux gratuits dans le navigateur. Choisir, jouer.</p>
   <button type="button" class="mode" id="mode" aria-pressed="false">Affichage : complet</button>
 </header>
 
@@ -213,51 +213,6 @@
     </a>
     <button type="button" class="show" data-game="bataille-champions" aria-haspopup="dialog" aria-label="Présentation de Bataille des Champions">Présentation</button>
     <a class="local" data-folder="bataille-champions" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #f6c453">
-    <a class="card" href="https://trias-balambiana.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/trias-balambiana/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h2>Trias Balambiana</h2>
-        <p class="genre">Façon Triple Triad, le jeu de cartes de Final Fantasy VIII</p>
-        <p class="text">100 cartes, 14 salles et 30 duellistes classés du niveau I au niveau X. Paquets, achats à l'unité et revente des doublons.</p>
-        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="trias-balambiana" aria-haspopup="dialog" aria-label="Présentation de Trias Balambiana">Présentation</button>
-    <a class="local" data-folder="trias-balambiana" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #c9a6ff">
-    <a class="card" href="https://insula-chartarum-bestiarium.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/insula-chartarum-bestiarium/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h2>Insula Chartarum</h2>
-        <p class="genre">Façon Pokémon Trading Card Game, sur Game Boy</p>
-        <p class="text">Explorer deux mondes, défier 31 duellistes et bâtir son deck : 67 cartes, boosters, port et église.</p>
-        <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="insula-chartarum-bestiarium" aria-haspopup="dialog" aria-label="Présentation de Insula Chartarum">Présentation</button>
-    <a class="local" data-folder="insula-chartarum-bestiarium" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #45d6c8">
-    <a class="card" href="https://abyss-ball-mare-nostrum.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/abyss-ball-mare-nostrum/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h2>ABYSS BALL : Mare Nostrum</h2>
-        <p class="genre">Façon Blitzball (Final Fantasy X) et Captain Tsubasa V</p>
-        <p class="text">Sport-RPG sous l'eau : duels tactiques sur trois profondeurs, aventure, Coupe des Abysses ou match amical.</p>
-        <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="abyss-ball-mare-nostrum" aria-haspopup="dialog" aria-label="Présentation de ABYSS BALL : Mare Nostrum">Présentation</button>
-    <a class="local" data-folder="abyss-ball-mare-nostrum" hidden>Copie locale</a>
   </li>
 
   <li style="--accent: #ff8a5c">
@@ -289,6 +244,7 @@
     <button type="button" class="show" data-game="cursus-honorum-ludus-insidiarum" aria-haspopup="dialog" aria-label="Présentation de Cursus Honorum : Ludus Insidiarum">Présentation</button>
     <a class="local" data-folder="cursus-honorum-ludus-insidiarum" hidden>Copie locale</a>
   </li>
+
   <li style="--accent: #6fb1ff">
     <a class="card" href="https://turris-invicta.vercel.app">
       <div class="art" aria-hidden="true"><img src="img/turris-invicta/vignette.jpg" width="640" height="360" alt=""></div>
@@ -302,6 +258,51 @@
     </a>
     <button type="button" class="show" data-game="turris-invicta" aria-haspopup="dialog" aria-label="Présentation de Turris Invicta : Les Archers du Rempart">Présentation</button>
     <a class="local" data-folder="turris-invicta" hidden>Copie locale</a>
+  </li>
+
+  <li style="--accent: #f6c453">
+    <a class="card" href="https://trias-balambiana.vercel.app">
+      <div class="art" aria-hidden="true"><img src="img/trias-balambiana/vignette.jpg" width="640" height="360" alt=""></div>
+      <div class="body">
+        <h2>Trias Balambiana</h2>
+        <p class="genre">Façon Triple Triad, le jeu de cartes de Final Fantasy VIII</p>
+        <p class="text">100 cartes, 14 salles et 30 duellistes classés du niveau I au niveau X. Paquets, achats à l'unité et revente des doublons.</p>
+        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <button type="button" class="show" data-game="trias-balambiana" aria-haspopup="dialog" aria-label="Présentation de Trias Balambiana">Présentation</button>
+    <a class="local" data-folder="trias-balambiana" hidden>Copie locale</a>
+  </li>
+
+  <li style="--accent: #45d6c8">
+    <a class="card" href="https://abyss-ball-mare-nostrum.vercel.app">
+      <div class="art" aria-hidden="true"><img src="img/abyss-ball-mare-nostrum/vignette.jpg" width="640" height="360" alt=""></div>
+      <div class="body">
+        <h2>ABYSS BALL : Mare Nostrum</h2>
+        <p class="genre">Façon Blitzball (Final Fantasy X) et Captain Tsubasa V</p>
+        <p class="text">Sport-RPG sous l'eau : duels tactiques sur trois profondeurs, aventure, Coupe des Abysses ou match amical.</p>
+        <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <button type="button" class="show" data-game="abyss-ball-mare-nostrum" aria-haspopup="dialog" aria-label="Présentation de ABYSS BALL : Mare Nostrum">Présentation</button>
+    <a class="local" data-folder="abyss-ball-mare-nostrum" hidden>Copie locale</a>
+  </li>
+
+  <li style="--accent: #c9a6ff">
+    <a class="card" href="https://insula-chartarum-bestiarium.vercel.app">
+      <div class="art" aria-hidden="true"><img src="img/insula-chartarum-bestiarium/vignette.jpg" width="640" height="360" alt=""></div>
+      <div class="body">
+        <h2>Insula Chartarum</h2>
+        <p class="genre">Façon Pokémon Trading Card Game, sur Game Boy</p>
+        <p class="text">Explorer deux mondes, défier 31 duellistes et bâtir son deck : 67 cartes, boosters, port et église.</p>
+        <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <button type="button" class="show" data-game="insula-chartarum-bestiarium" aria-haspopup="dialog" aria-label="Présentation de Insula Chartarum">Présentation</button>
+    <a class="local" data-folder="insula-chartarum-bestiarium" hidden>Copie locale</a>
   </li>
 </ul>
 </main>
