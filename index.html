@@ -101,7 +101,7 @@
       background: rgba(7, 11, 24, .9); color: var(--ink); font-size: .84rem; line-height: 1.4;
       opacity: 0; transition: opacity .18s; pointer-events: none;
     }
-    body.compact .card:hover .text, body.compact .card:focus-visible .text { opacity: 1; }
+    body.compact .card:hover .text, body.compact .card:focus-visible .text, body.compact .card.peek .text { opacity: 1; }
     body.compact .tags { display: none; }
   }
   li { display: flex; flex-direction: column; }
@@ -130,11 +130,13 @@
   .body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; }
   h2 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
   .genre { margin: 0; color: var(--accent); font-size: .85rem; font-weight: 600; }
-  .text { margin: 0; color: var(--soft); font-size: .93rem; line-height: 1.45; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .text { margin: 0; flex: 1; color: var(--soft); font-size: .93rem; line-height: 1.45; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
+  .card { -webkit-touch-callout: none; }
   .tags span { font-size: .75rem; padding: 3px 8px; border-radius: 99px; background: #222b50; }
+  /* Le bouton Jouer est toujours plaqué en bas de la carte, quelle que soit la longueur du texte */
   .play {
-    margin-top: 6px;
+    margin-top: auto;
     padding: 9px;
     text-align: center;
     font-weight: 700;
@@ -362,6 +364,34 @@
   'use strict';
 
   const cards = Array.from(document.querySelectorAll('.card'));
+
+  // Touch screens: a long press on a card shows its description (the equivalent of the hover),
+  // without opening the game. Any new touch hides it again.
+  let press_timer = null;
+  let block_click = false;
+  function clear_peek() { cards.forEach((card) => card.classList.remove('peek')); }
+  cards.forEach((card) => {
+    card.addEventListener('touchstart', () => {
+      block_click = false;
+      clear_peek();
+      clearTimeout(press_timer);
+      press_timer = setTimeout(() => {
+        card.classList.add('peek');
+        block_click = true;
+        if (navigator.vibrate) navigator.vibrate(15);
+      }, 380);
+    }, { passive: true });
+    ['touchmove', 'touchend', 'touchcancel'].forEach((name) => {
+      card.addEventListener(name, () => clearTimeout(press_timer), { passive: true });
+    });
+    card.addEventListener('contextmenu', (event) => { if (block_click) event.preventDefault(); });
+    card.addEventListener('click', (event) => {
+      if (block_click) { event.preventDefault(); block_click = false; }
+    });
+  });
+  document.addEventListener('touchstart', (event) => {
+    if (!event.target.closest('.card')) clear_peek();
+  }, { passive: true });
 
   // Opened from disk: offer the sibling folders as offline copies.
   if (location.protocol === 'file:') {
