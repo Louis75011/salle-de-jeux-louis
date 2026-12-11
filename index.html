@@ -12,12 +12,12 @@
 <meta property="og:title" content="La salle de jeux de Louis">
 <meta property="og:description" content="Jeux gratuits dans le navigateur : choisir, jouer. Clavier, manette ou tactile.">
 <meta property="og:url" content="https://salle-de-jeux-louis.vercel.app/">
-<meta property="og:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=3">
+<meta property="og:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mosaïque des sept jeux de La salle de jeux de Louis">
+<meta property="og:image:alt" content="Mosaïque des huit jeux de La salle de jeux de Louis">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=3">
+<meta name="twitter:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3af21'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%230b1020'/%3E%3C/svg%3E">
 <style>
   :root { color-scheme: dark; --ink: #eef1fb; --soft: #a9b2d0; --bg: #0b1020; --panel: #141b33; }
@@ -46,11 +46,11 @@
     gap: 18px;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   }
-  /* Affichage complet : trois colonnes sur deux rangées, deux sur tablette, une sur téléphone */
+  /* Affichage complet : le bandeau, puis trois colonnes (3 + 3 + 1 centrée), deux sur tablette, une sur téléphone */
   ul { max-width: 1260px; }
   @media (min-width: 640px) and (max-width: 999px) { ul { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1000px) { ul { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
-  /* Sept cartes : le premier jeu occupe toute la première rangée, en bandeau (image à gauche, texte à droite) */
+  /* Huit cartes : le premier jeu occupe toute la première rangée, en bandeau (image à gauche, texte à droite) */
   @media (min-width: 640px) {
     li:first-child { grid-column: 1 / -1; }
     li:first-child .card { flex-direction: row; }
@@ -59,8 +59,11 @@
     li:first-child h2 { font-size: 1.5rem; }
     li:first-child .text { font-size: 1rem; }
   }
+  /* la dernière carte, seule sur sa rangée, se centre */
+  @media (min-width: 640px) and (max-width: 999px) { body:not(.compact) ul > li:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); } }
+  @media (min-width: 1000px) { body:not(.compact) ul > li:last-child { grid-column: 2; } }
 
-  /* Affichage compact (réglage) : sept cartes (quatre puis trois, centrées), les autres s'estompent au survol,
+  /* Affichage compact (réglage) : huit cartes (quatre puis quatre ; trois, trois et deux centrées sur tablette), les autres s'estompent au survol,
      le texte apparaît sur l'image. */
   .mode {
     margin-top: 10px; padding: 6px 14px; font: inherit; font-size: .85rem;
@@ -70,11 +73,14 @@
   .mode:focus-visible { outline: 3px solid var(--ink); }
   @media (max-width: 639px) { .mode { display: none; } }
   body.compact ul { max-width: 1560px; }
-  @media (min-width: 640px) and (max-width: 1199px) { body.compact ul { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 640px) and (max-width: 1199px) {
+    body.compact ul { grid-template-columns: repeat(6, 1fr); }
+    body.compact li { grid-column: span 2; }
+    body.compact li:nth-child(7) { grid-column: 2 / span 2; }
+  }
   @media (min-width: 1200px) {
     body.compact ul { grid-template-columns: repeat(8, 1fr); gap: 12px; max-width: 1360px; }
     body.compact li { grid-column: span 2; }
-    body.compact li:nth-child(5) { grid-column: 2 / span 2; }
   }
   /* En compact le premier redevient une carte ordinaire (sélecteurs plus précis que ceux du bandeau) */
   body.compact ul > li:first-child { grid-column: auto; }
@@ -82,8 +88,7 @@
   body.compact ul > li:first-child .art { width: 100%; aspect-ratio: 16 / 9; min-height: 0; }
   body.compact ul > li:first-child .body { padding: 14px 16px 16px; }
   body.compact ul > li:first-child h2 { font-size: 1.02rem; }
-  @media (min-width: 640px) and (max-width: 1199px) { body.compact ul > li:last-child { grid-column: 2; } }
-  @media (min-width: 1200px) { body.compact ul > li:first-child { grid-column: span 2; } }
+  @media (min-width: 640px) { body.compact ul > li:first-child { grid-column: span 2; } }
   body.compact h2 { font-size: 1.02rem; }
   body.compact .genre { font-size: .78rem; }
   body.compact .card { position: relative; }
@@ -296,6 +301,21 @@
     </a>
     <button type="button" class="show" data-game="abyss-ball-mare-nostrum" aria-haspopup="dialog" aria-label="Présentation de ABYSS BALL : Mare Nostrum">Présentation</button>
     <a class="local" data-folder="abyss-ball-mare-nostrum" hidden>Copie locale</a>
+  </li>
+
+  <li style="--accent: #d8d2c5">
+    <a class="card" href="https://castrum-aquilae-obsidio-montis.vercel.app">
+      <div class="art" aria-hidden="true"><img src="img/castrum-aquilae-obsidio-montis/vignette.jpg" width="640" height="360" alt=""></div>
+      <div class="body">
+        <h2>Castrum Aquilae : Le Siège du Mont</h2>
+        <p class="genre">Simili du Fort Condor de Final Fantasy VII, sur un mont gardé par l'Aigle de saint Jean</p>
+        <p class="text">Engager des mercenaires, les placer sous la ligne, jouer du triangle des contres et tenir le Sanctuaire. Campagne en 12 batailles, escarmouche, duel au Donjon.</p>
+        <div class="tags"><span>Stratégie temps réel</span><span>Clavier</span><span>Manette</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <button type="button" class="show" data-game="castrum-aquilae-obsidio-montis" aria-haspopup="dialog" aria-label="Présentation de Castrum Aquilae : Le Siège du Mont">Présentation</button>
+    <a class="local" data-folder="castrum-aquilae-obsidio-montis" hidden>Copie locale</a>
   </li>
 
   <li style="--accent: #c9a6ff">

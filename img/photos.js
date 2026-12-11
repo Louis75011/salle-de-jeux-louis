@@ -75,5 +75,16 @@ window.PHOTOS = {
     "Duel en faible gravité : l'une des six variantes",
     "L'armurerie : héros, tenues et améliorations contre des écus",
     "Étage 10 en coopération : le dernier assaut"
+  ],
+  "castrum-aquilae-obsidio-montis": [
+    "Écran titre : Castrum Aquilae, simili du Fort Condor de Final Fantasy VII",
+    "Le récit d'entrée : le condottiere, Sœur Ildegarde, Mastro Pietro et l'abbé Benoît",
+    "Placement : un Arbalétrier sous la ligne dorée, avec sa portée",
+    "Acte I : les Boucliers tiennent face aux Pillards",
+    "Acte II : les Vouivres survolent les remparts",
+    "La bombe du Sapeur éclate au milieu des assaillants",
+    "Duel au Donjon : le condottiere et ses gardes contre Grandcor",
+    "Te Deum au Sanctuaire : l'aiglon est né, le reliquaire est sauvé",
+    "Le menu Pause commun de la salle de jeux"
   ]
 };

@@ -2,7 +2,7 @@
 
 **[Entrer dans la salle](https://salle-de-jeux-louis.vercel.app)**
 
-Page d'accueil qui ouvre les jeux (sans compte à tenir : l'en-tête ne cite aucun nombre). Affichage complet (Bataille des Champions en bandeau sur la première rangée, puis trois colonnes) ou compact (quatre cartes puis trois, centrées, texte au survol). Ordre : Bataille des Champions, puis les jeux d'action à deux (Frater Fortis, Cursus Honorum, Turris Invicta), puis les jeux de cartes et de tactique (Trias Balambiana, ABYSS BALL, Insula Chartarum). Les images de chaque carte défilent en fondu, une carte après l'autre, chacune changeant toutes les deux secondes, au choix par le bouton « Affichage » en haut de page ; le réglage est gardé dans le navigateur.
+Page d'accueil qui ouvre les jeux (sans compte à tenir : l'en-tête ne cite aucun nombre). Affichage complet (Bataille des Champions en bandeau sur la première rangée, puis trois colonnes, la huitième carte centrée) ou compact (quatre cartes puis quatre, texte au survol). Ordre : Bataille des Champions, puis les jeux d'action à deux (Frater Fortis, Cursus Honorum, Turris Invicta), puis les jeux de cartes et de tactique (Trias Balambiana, ABYSS BALL, Castrum Aquilae, Insula Chartarum). Les images de chaque carte défilent en fondu, une carte après l'autre, chacune changeant toutes les deux secondes, au choix par le bouton « Affichage » en haut de page ; le réglage est gardé dans le navigateur.
 
 | Jeu | Façon | Jouer | Code |
 |---|---|---|---|
@@ -13,6 +13,7 @@ Page d'accueil qui ouvre les jeux (sans compte à tenir : l'en-tête ne cite auc
 | Frater Fortis : Legio Invicta | Broforce | [jouer](https://frater-fortis-legio-invicta.vercel.app) | [dépôt](https://github.com/Louis75011/frater-fortis-legio-invicta) |
 | Cursus Honorum : Ludus Insidiarum | Ultimate Chicken Horse | [jouer](https://cursus-honorum-ludus-insidiarum.vercel.app) | [dépôt](https://github.com/Louis75011/cursus-honorum-ludus-insidiarum) |
 | Turris Invicta : Les Archers du Rempart | TowerFall Ascension | [jouer](https://turris-invicta.vercel.app) | [dépôt](https://github.com/Louis75011/turris-invicta) |
+| Castrum Aquilae : Le Siège du Mont | Fort Condor (Final Fantasy VII) | [jouer](https://castrum-aquilae-obsidio-montis.vercel.app) | [dépôt](https://github.com/Louis75011/castrum-aquilae-obsidio-montis) |
 
 ## Utiliser
 
