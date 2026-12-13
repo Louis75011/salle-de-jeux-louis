@@ -12,12 +12,12 @@
 <meta property="og:title" content="La salle de jeux de Louis">
 <meta property="og:description" content="Jeux gratuits dans le navigateur : choisir, jouer. Clavier, manette ou tactile.">
 <meta property="og:url" content="https://salle-de-jeux-louis.vercel.app/">
-<meta property="og:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=4">
+<meta property="og:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=5">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mosaïque des huit jeux de La salle de jeux de Louis">
+<meta property="og:image:alt" content="Mosaïque des neuf jeux de La salle de jeux de Louis">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=4">
+<meta name="twitter:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3af21'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%230b1020'/%3E%3C/svg%3E">
 <style>
   :root { color-scheme: dark; --ink: #eef1fb; --soft: #a9b2d0; --bg: #0b1020; --panel: #141b33; }
@@ -36,34 +36,27 @@
   header { text-align: center; margin-bottom: 20px; }
   h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: .02em; }
   header p { margin: 6px 0 0; color: var(--soft); }
+  /* Deux blocs titrés ; dans chacun, les cartes se rangent par rangées centrées (--par cartes par rangée) */
+  .blocs { width: 100%; max-width: 1260px; display: flex; flex-direction: column; gap: 40px; }
+  .bloc-tete { margin: 0 0 14px; text-align: center; }
+  .bloc-tete h2 { margin: 0; font-size: clamp(1.15rem, 2.6vw, 1.5rem); letter-spacing: .02em; }
   ul {
     list-style: none;
     margin: 0;
     padding: 0;
     width: 100%;
-    max-width: 1360px;
-    display: grid;
-    gap: 18px;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    --gap: 18px;
+    --par: 1;
+    gap: var(--gap);
   }
-  /* Affichage complet : le bandeau, puis trois colonnes (3 + 3 + 1 centrée), deux sur tablette, une sur téléphone */
-  ul { max-width: 1260px; }
-  @media (min-width: 640px) and (max-width: 999px) { ul { grid-template-columns: repeat(2, 1fr); } }
-  @media (min-width: 1000px) { ul { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
-  /* Huit cartes : le premier jeu occupe toute la première rangée, en bandeau (image à gauche, texte à droite) */
-  @media (min-width: 640px) {
-    li:first-child { grid-column: 1 / -1; }
-    li:first-child .card { flex-direction: row; }
-    li:first-child .art { width: 50%; aspect-ratio: auto; min-height: 100%; flex: none; }
-    li:first-child .body { justify-content: center; padding: 20px 28px; }
-    li:first-child h2 { font-size: 1.5rem; }
-    li:first-child .text { font-size: 1rem; }
-  }
-  /* la dernière carte, seule sur sa rangée, se centre */
-  @media (min-width: 640px) and (max-width: 999px) { body:not(.compact) ul > li:last-child { grid-column: 1 / -1; justify-self: center; width: calc(50% - 9px); } }
-  @media (min-width: 1000px) { body:not(.compact) ul > li:last-child { grid-column: 2; } }
+  ul > li { flex: 0 0 calc((100% - (var(--par) - 1) * var(--gap)) / var(--par)); }
+  @media (min-width: 640px) { ul { --par: 2; } }
+  @media (min-width: 1000px) { ul { --par: 3; --gap: 20px; } }
 
-  /* Affichage compact (réglage) : huit cartes (quatre puis quatre ; trois, trois et deux centrées sur tablette), les autres s'estompent au survol,
+  /* Affichage compact (réglage) : trois cartes par rangée (quatre dès 1200 px, cinq dès 1600 px), les autres s'estompent au survol,
      le texte apparaît sur l'image. */
   .mode {
     margin-top: 10px; padding: 6px 14px; font: inherit; font-size: .85rem;
@@ -72,28 +65,15 @@
   .mode[aria-pressed="true"] { border-color: #f3af21; }
   .mode:focus-visible { outline: 3px solid var(--ink); }
   @media (max-width: 639px) { .mode { display: none; } }
-  body.compact ul { max-width: 1560px; }
-  @media (min-width: 640px) and (max-width: 1199px) {
-    body.compact ul { grid-template-columns: repeat(6, 1fr); }
-    body.compact li { grid-column: span 2; }
-    body.compact li:nth-child(7) { grid-column: 2 / span 2; }
-  }
-  @media (min-width: 1200px) {
-    body.compact ul { grid-template-columns: repeat(8, 1fr); gap: 12px; max-width: 1360px; }
-    body.compact li { grid-column: span 2; }
-  }
-  /* En compact le premier redevient une carte ordinaire (sélecteurs plus précis que ceux du bandeau) */
-  body.compact ul > li:first-child { grid-column: auto; }
-  body.compact ul > li:first-child .card { flex-direction: column; }
-  body.compact ul > li:first-child .art { width: 100%; aspect-ratio: 16 / 9; min-height: 0; }
-  body.compact ul > li:first-child .body { padding: 14px 16px 16px; }
-  body.compact ul > li:first-child h2 { font-size: 1.02rem; }
-  @media (min-width: 640px) { body.compact ul > li:first-child { grid-column: span 2; } }
-  body.compact h2 { font-size: 1.02rem; }
+  body.compact .blocs { max-width: 1560px; gap: 30px; }
+  @media (min-width: 640px) { body.compact ul { --par: 3; --gap: 12px; } }
+  @media (min-width: 1200px) { body.compact ul { --par: 4; } }
+  @media (min-width: 1600px) { body.compact ul { --par: 5; } }
+  body.compact .card h3 { font-size: 1.02rem; }
   body.compact .genre { font-size: .78rem; }
   body.compact .card { position: relative; }
-  body.compact ul:has(.card:hover) li:not(:hover) .card { filter: grayscale(.85) brightness(.7); }
-  body.compact ul:has(.card:hover) li:not(:hover) .show { opacity: .45; }
+  body.compact section:has(.card:hover) li:not(:hover) .card { filter: grayscale(.85) brightness(.7); }
+  body.compact section:has(.card:hover) li:not(:hover) .show { opacity: .45; }
   @media (hover: hover) and (min-width: 640px) {
     body.compact .body .text {
       position: absolute; left: 0; right: 0; top: 0; margin: 0;
@@ -128,7 +108,7 @@
   .art img + img { opacity: 0; transition: opacity 1s ease-in-out; }
   .art img.on { opacity: 1; }
   .body { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px 16px; }
-  h2 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+  h2, h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
   .genre { margin: 0; color: var(--accent); font-size: .85rem; font-weight: 600; }
   .text { margin: 0; flex: 1; color: var(--soft); font-size: .93rem; line-height: 1.45; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
@@ -213,13 +193,15 @@
   <button type="button" class="mode" id="mode" aria-pressed="false">Affichage : complet</button>
 </header>
 
-<main style="display: contents">
+<main class="blocs">
+<section aria-labelledby="bloc-action">
+<div class="bloc-tete"><h2 id="bloc-action">Action et plateformes, souvent à deux</h2></div>
 <ul>
   <li style="--accent: #8fd65a">
     <a class="card" href="https://bataille-champions.vercel.app">
       <div class="art" aria-hidden="true"><img src="img/bataille-champions/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
-        <h2>Bataille des Champions</h2>
+        <h3>Bataille des Champions</h3>
         <p class="genre">Simili du mode Bataille de Super Mario, sur Super Nintendo</p>
         <p class="text">Frapper le dessous des plateformes pour renverser les monstres. 7 héros, 6 arènes, contre l'IA, à deux ou à distance.</p>
         <div class="tags"><span>1 ou 2 joueurs</span><span>En ligne</span><span>Manette</span><span>Tactile</span></div>
@@ -234,7 +216,7 @@
     <a class="card" href="https://frater-fortis-legio-invicta.vercel.app">
       <div class="art" aria-hidden="true"><img src="img/frater-fortis-legio-invicta/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
-        <h2>Frater Fortis : Legio Invicta</h2>
+        <h3>Frater Fortis : Legio Invicta</h3>
         <p class="genre">Simili de Broforce, dans une légion romaine</p>
         <p class="text">Run-and-gun 2D rétro : 8 héros, 5 niveaux et une arène de survie, décors destructibles, fuite en hélicoptère.</p>
         <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Tactile</span></div>
@@ -249,7 +231,7 @@
     <a class="card" href="https://cursus-honorum-ludus-insidiarum.vercel.app">
       <div class="art" aria-hidden="true"><img src="img/cursus-honorum-ludus-insidiarum/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
-        <h2>Cursus Honorum : Ludus Insidiarum</h2>
+        <h3>Cursus Honorum : Ludus Insidiarum</h3>
         <p class="genre">Simili d'Ultimate Chicken Horse, dans la Rome des honneurs</p>
         <p class="text">Poser pièges et ponts à tour de rôle, puis courir au drapeau. Un arbre de six niveaux, des IA à trois niveaux, jusqu'à quatre joueurs sur un écran.</p>
         <div class="tags"><span>1 à 4 joueurs</span><span>Manette</span><span>Clavier</span></div>
@@ -264,7 +246,7 @@
     <a class="card" href="https://turris-invicta.vercel.app">
       <div class="art" aria-hidden="true"><img src="img/turris-invicta/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
-        <h2>Turris Invicta : Les Archers du Rempart</h2>
+        <h3>Turris Invicta : Les Archers du Rempart</h3>
         <p class="genre">Simili de TowerFall Ascension, sur les remparts de Rome</p>
         <p class="text">Archers sur une arène sans bords : trois flèches au carquois, rebond sur les murs, esquive, flèches rattrapées au vol. Dix étages avec deux boss en Aventure, duels contre l'IA ou à deux, armurerie à écus.</p>
         <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Clavier</span></div>
@@ -275,11 +257,32 @@
     <a class="local" data-folder="turris-invicta" hidden>Copie locale</a>
   </li>
 
+  <li style="--accent: #e5484d">
+    <a class="card" href="https://gladius-arcis-custodes-civitatis.vercel.app">
+      <div class="art" aria-hidden="true"><img src="img/gladius-arcis/vignette.jpg" width="640" height="360" alt=""></div>
+      <div class="body">
+        <h3>Gladius Arcis : Custodes Civitatis</h3>
+        <p class="genre">Simili de Thy Sword, à la défense de la Citadelle</p>
+        <p class="text">Glaive, bouclier et arc : trois ordres, huit étapes avec deux salles au choix, des boss et une Lice d'Honneur en duel ou en survie. Armurier entre les étapes.</p>
+        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Clavier</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <button type="button" class="show" data-game="gladius-arcis" aria-haspopup="dialog" aria-label="Présentation de Gladius Arcis : Custodes Civitatis">Présentation</button>
+    <a class="local" data-folder="gladius-arcis" hidden>Copie locale</a>
+  </li>
+
+</ul>
+</section>
+
+<section aria-labelledby="bloc-role">
+<div class="bloc-tete"><h2 id="bloc-role">Rôle, cartes et stratégie, souvent en solo</h2></div>
+<ul>
   <li style="--accent: #f6c453">
     <a class="card" href="https://trias-balambiana.vercel.app">
       <div class="art" aria-hidden="true"><img src="img/trias-balambiana/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
-        <h2>Trias Balambiana</h2>
+        <h3>Trias Balambiana</h3>
         <p class="genre">Simili de Triple Triad, le jeu de cartes de Final Fantasy VIII</p>
         <p class="text">100 cartes, 14 salles et 30 duellistes classés du niveau I au niveau X. Paquets, achats à l'unité et revente des doublons.</p>
         <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Tactile</span></div>
@@ -294,7 +297,7 @@
     <a class="card" href="https://abyss-ball-mare-nostrum.vercel.app">
       <div class="art" aria-hidden="true"><img src="img/abyss-ball-mare-nostrum/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
-        <h2>ABYSS BALL : Mare Nostrum</h2>
+        <h3>ABYSS BALL : Mare Nostrum</h3>
         <p class="genre">Simili de Blitzball (Final Fantasy X) et Captain Tsubasa V</p>
         <p class="text">Sport-RPG sous l'eau : duels tactiques sur trois profondeurs, aventure, Coupe des Abysses ou match amical.</p>
         <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
@@ -309,7 +312,7 @@
     <a class="card" href="https://castrum-aquilae-obsidio-montis.vercel.app">
       <div class="art" aria-hidden="true"><img src="img/castrum-aquilae-obsidio-montis/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
-        <h2>Castrum Aquilae : Le Siège du Mont</h2>
+        <h3>Castrum Aquilae : Le Siège du Mont</h3>
         <p class="genre">Simili du Fort Condor de Final Fantasy VII, sur un mont gardé par l'Aigle de saint Jean</p>
         <p class="text">Engager des mercenaires, les placer sous la ligne, jouer du triangle des contres et tenir le Sanctuaire. Campagne en 12 batailles, escarmouche, duel au Donjon.</p>
         <div class="tags"><span>Stratégie temps réel</span><span>Clavier</span><span>Manette</span><span>Tactile</span></div>
@@ -324,7 +327,7 @@
     <a class="card" href="https://insula-chartarum-bestiarium.vercel.app">
       <div class="art" aria-hidden="true"><img src="img/insula-chartarum-bestiarium/vignette.jpg" width="640" height="360" alt=""></div>
       <div class="body">
-        <h2>Insula Chartarum</h2>
+        <h3>Insula Chartarum</h3>
         <p class="genre">Simili de Pokémon Trading Card Game, sur Game Boy</p>
         <p class="text">Explorer deux mondes, défier 31 duellistes et bâtir son deck : 67 cartes, boosters, port et église.</p>
         <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
@@ -335,6 +338,7 @@
     <a class="local" data-folder="insula-chartarum-bestiarium" hidden>Copie locale</a>
   </li>
 </ul>
+</section>
 </main>
 
 <footer>
@@ -424,7 +428,7 @@
     shown = button.dataset.game;
     position = 0;
     viewer.style.setProperty('--accent', button.parentElement.style.getPropertyValue('--accent'));
-    document.getElementById('viewer-title').textContent = card.querySelector('h2').textContent;
+    document.getElementById('viewer-title').textContent = card.querySelector('h3').textContent;
     document.getElementById('play').href = card.href;
     show_photo(0);
     viewer.showModal();
@@ -509,22 +513,37 @@
     try { localStorage.setItem(MODE_KEY, compact ? 'compact' : 'complet'); } catch (error) { /* private mode */ }
   });
 
-  function column_count() {
-    const top = cards[0].parentElement.offsetTop;
-    return cards.filter((card) => card.parentElement.offsetTop === top).length;
-  }
-
   function move(step) {
     const index = cards.indexOf(document.activeElement);
     const next = index < 0 ? 0 : (index + step + cards.length) % cards.length;
     cards[next].focus();
+    return true;
   }
 
-  const KEY_STEPS = {
-    ArrowLeft: () => -1,
-    ArrowRight: () => 1,
-    ArrowUp: () => -column_count(),
-    ArrowDown: () => column_count()
+  // Up and down: the card of the nearest row above or below whose centre is closest (works across the two blocks).
+  function move_vertical(direction) {
+    const index = cards.indexOf(document.activeElement);
+    if (index < 0) { cards[0].focus(); return true; }
+    const here = cards[index].getBoundingClientRect();
+    const boxes = cards.map((card) => ({ card, box: card.getBoundingClientRect() }));
+    const rows = boxes.filter((item) => (direction > 0 ? item.box.top > here.top + 10 : item.box.top < here.top - 10));
+    if (!rows.length) return false;
+    const tops = rows.map((item) => item.box.top);
+    const row_top = direction > 0 ? Math.min(...tops) : Math.max(...tops);
+    const centre = here.left + here.width / 2;
+    const row = rows.filter((item) => Math.abs(item.box.top - row_top) < 10);
+    // gaps within 6 px count as equal: the left card wins (the sort is stable)
+    const gap = (item) => Math.abs(item.box.left + item.box.width / 2 - centre);
+    row.sort((p, q) => (Math.abs(gap(p) - gap(q)) < 6 ? 0 : gap(p) - gap(q)));
+    row[0].card.focus();
+    return true;
+  }
+
+  const KEY_ACTIONS = {
+    ArrowLeft: () => move(-1),
+    ArrowRight: () => move(1),
+    ArrowUp: () => move_vertical(-1),
+    ArrowDown: () => move_vertical(1)
   };
 
   window.addEventListener('keydown', (event) => {
@@ -535,12 +554,10 @@
       }
       return;
     }
-    const step = KEY_STEPS[event.key];
-    if (!step || event.altKey || event.ctrlKey || event.metaKey) return;
-    // On a single row, up and down keep their scrolling role.
-    if ((event.key === 'ArrowUp' || event.key === 'ArrowDown') && column_count() === cards.length) return;
-    event.preventDefault();
-    move(step());
+    const action = KEY_ACTIONS[event.key];
+    if (!action || event.altKey || event.ctrlKey || event.metaKey) return;
+    // Up or down with no card further on: the page keeps its scrolling role.
+    if (action()) event.preventDefault();
   });
 
   // Buttons already held when the page appears are ignored.
@@ -577,13 +594,13 @@
       // From a presentation button, the cross still moves between cards.
       if (document.activeElement && document.activeElement.classList.contains('show')) {
         if (pressed('ok')) { open_viewer(document.activeElement); previous = state; return; }
-        if (Object.keys(KEY_STEPS).some(pressed)) document.activeElement.parentElement.querySelector('.card').focus();
+        if (Object.keys(KEY_ACTIONS).some(pressed)) document.activeElement.parentElement.querySelector('.card').focus();
       }
       if (pressed('info') && cards.includes(document.activeElement)) {
         open_viewer(document.activeElement.parentElement.querySelector('.show'));
       }
-      Object.keys(KEY_STEPS).forEach((key) => {
-        if (state[key] && !previous[key]) move(KEY_STEPS[key]());
+      Object.keys(KEY_ACTIONS).forEach((key) => {
+        if (state[key] && !previous[key]) KEY_ACTIONS[key]();
       });
       if (state.ok && !previous.ok && cards.includes(document.activeElement)) {
         document.activeElement.click();

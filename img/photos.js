@@ -76,6 +76,17 @@ window.PHOTOS = {
     "L'armurerie : héros, tenues et améliorations contre des écus",
     "Étage 10 en coopération : le dernier assaut"
   ],
+  "gladius-arcis": [
+    "L'Usurpateur, dernier gardien : à deux contre le boss de la Citadelle",
+    "Chapelle Haute : sophistes, lames et flèches, à deux joueurs",
+    "Remparts Extérieurs : le Custos ouvre la campagne",
+    "Écran titre : campagne, Lice d'Honneur et Armurier",
+    "L'Armurier de la Guilde : armes, rations, reliques et bénédictions",
+    "Escalier du Beffroi : échelles, plateformes et coffres",
+    "Étape 5 : choisir entre la Chapelle Haute et la Citerne Profonde",
+    "Lice d'Honneur : duel à deux en trois manches",
+    "Porte de la Citadelle : un Custos et un Sagittarius côte à côte"
+  ],
   "castrum-aquilae-obsidio-montis": [
     "Écran titre : Castrum Aquilae, simili du Fort Condor de Final Fantasy VII",
     "Le récit d'entrée : le condottiere, Sœur Ildegarde, Mastro Pietro et l'abbé Benoît",

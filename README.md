@@ -2,7 +2,7 @@
 
 **[Entrer dans la salle](https://salle-de-jeux-louis.vercel.app)**
 
-Page d'accueil qui ouvre les jeux (sans compte à tenir : l'en-tête ne cite aucun nombre). Affichage complet (Bataille des Champions en bandeau sur la première rangée, puis trois colonnes, la huitième carte centrée) ou compact (quatre cartes puis quatre, texte au survol). Ordre : Bataille des Champions, puis les jeux d'action à deux (Frater Fortis, Cursus Honorum, Turris Invicta), puis les jeux de cartes et de tactique (Trias Balambiana, ABYSS BALL, Castrum Aquilae, Insula Chartarum). Les images de chaque carte défilent en fondu, une carte après l'autre, chacune changeant toutes les deux secondes, au choix par le bouton « Affichage » en haut de page ; le réglage est gardé dans le navigateur.
+Page d'accueil qui ouvre les jeux (sans compte à tenir : l'en-tête ne cite aucun nombre). Deux blocs titrés : « Action et plateformes, souvent à deux » (Bataille des Champions, Frater Fortis, Cursus Honorum, Turris Invicta, Gladius Arcis) puis « Rôle, cartes et stratégie, souvent en solo » (Trias Balambiana, ABYSS BALL, Castrum Aquilae, Insula Chartarum). Cartes de même taille, rangées centrées : affichage complet 3+2 puis 3+1, compact 4+1 puis 4 (cinq par rangée dès 1600 px). Les images de chaque carte défilent en fondu, une carte après l'autre, chacune changeant toutes les deux secondes, au choix par le bouton « Affichage » en haut de page ; le réglage est gardé dans le navigateur. À la manette ou au clavier, gauche et droite suivent l'ordre de lecture, haut et bas vont à la carte la plus proche de la rangée voisine, d'un bloc à l'autre.
 
 | Jeu | Façon | Jouer | Code |
 |---|---|---|---|
