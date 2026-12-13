@@ -12,12 +12,12 @@
 <meta property="og:title" content="La salle de jeux de Louis">
 <meta property="og:description" content="Jeux gratuits dans le navigateur : choisir, jouer. Clavier, manette ou tactile.">
 <meta property="og:url" content="https://salle-de-jeux-louis.vercel.app/">
-<meta property="og:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=5">
+<meta property="og:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=6">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mosaïque des neuf jeux de La salle de jeux de Louis">
+<meta property="og:image:alt" content="Mosaïque des dix jeux de La salle de jeux de Louis">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=5">
+<meta name="twitter:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=6">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3af21'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%230b1020'/%3E%3C/svg%3E">
 <style>
   :root { color-scheme: dark; --ink: #eef1fb; --soft: #a9b2d0; --bg: #0b1020; --panel: #141b33; }
@@ -69,6 +69,9 @@
   @media (min-width: 640px) { body.compact ul { --par: 3; --gap: 12px; } }
   @media (min-width: 1200px) { body.compact ul { --par: 4; } }
   @media (min-width: 1600px) { body.compact ul { --par: 5; } }
+  /* Premier bloc : six cartes, donc trois par rangée (3+3) ; sa largeur est réduite pour que les cartes gardent la taille des autres blocs */
+  @media (min-width: 1200px) { body.compact section[aria-labelledby="bloc-action"] ul { --par: 3; width: calc((3 * 100% - var(--gap)) / 4); margin-inline: auto; } }
+  @media (min-width: 1600px) { body.compact section[aria-labelledby="bloc-action"] ul { width: calc((3 * 100% - 2 * var(--gap)) / 5); } }
   body.compact .card h3 { font-size: 1.02rem; }
   body.compact .genre { font-size: .78rem; }
   body.compact .card { position: relative; }
@@ -270,6 +273,21 @@
     </a>
     <button type="button" class="show" data-game="gladius-arcis" aria-haspopup="dialog" aria-label="Présentation de Gladius Arcis : Custodes Civitatis">Présentation</button>
     <a class="local" data-folder="gladius-arcis" hidden>Copie locale</a>
+  </li>
+
+  <li style="--accent: #7c83ff">
+    <a class="card" href="https://arx-citharoedi-salus-rockstarii.vercel.app">
+      <div class="art" aria-hidden="true"><img src="img/arx-citharoedi-salus-rockstarii/vignette.jpg" width="640" height="360" alt=""></div>
+      <div class="body">
+        <h3>Arx Citharoedi : Salus Rockstarii</h3>
+        <p class="genre">Simili de Rogue Star Rescue, en vue de haut 3D</p>
+        <p class="text">Défendre deux réacteurs au tir, aux cartes et en tourelles : mode Action en temps réel ou mode Stratégie au tour par tour, quatre héros, quatre arènes, des boss annoncés et un assaut sans fin. Un ou deux héros sur un écran.</p>
+        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Clavier</span><span>Tactile</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <button type="button" class="show" data-game="arx-citharoedi-salus-rockstarii" aria-haspopup="dialog" aria-label="Présentation de Arx Citharoedi : Salus Rockstarii">Présentation</button>
+    <a class="local" data-folder="arx-citharoedi-salus-rockstarii" hidden>Copie locale</a>
   </li>
 
 </ul>

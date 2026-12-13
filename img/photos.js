@@ -97,5 +97,16 @@ window.PHOTOS = {
     "Duel au Donjon : le condottiere et ses gardes contre Grandcor",
     "Te Deum au Sanctuaire : l'aiglon est né, le reliquaire est sauvé",
     "Le menu Pause commun de la salle de jeux"
+  ],
+  "arx-citharoedi-salus-rockstarii": [
+    "Cloaque Technocratique : deux héros devant les nuées de molosses",
+    "Forges de Vulcanus : tourelles, remparts et pylônes sur les dalles",
+    "Leviathan Ruber annonce sa pluie de feu : les zones se dessinent au sol",
+    "Écran titre : mode Action, mode Stratégie et assaut sans fin",
+    "Mode Stratégie dans la Basilique de l'Écho : le temps est suspendu, on pose ses cartes",
+    "Scène de l'Arx Maxima : Organes Complets et Furor en jeu",
+    "Assaut sans fin : Super Marius et Guillaumus tiennent les réacteurs",
+    "Le Castrum Rockstarii : l'arsenal, les armes, armures et modules",
+    "Forges de Vulcanus : Guillaumus et Emilius côte à côte"
   ]
 };
