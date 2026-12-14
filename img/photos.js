@@ -108,5 +108,16 @@ window.PHOTOS = {
     "Assaut sans fin : Super Marius et Guillaumus tiennent les réacteurs",
     "Le Castrum Rockstarii : l'arsenal, les armes, armures et modules",
     "Forges de Vulcanus : Guillaumus et Emilius côte à côte"
+  ],
+  "arx-vigilia-custodia-civitatis": [
+    "L'Entrepôt du Port : une sommation fait agenouiller un bandit, un compagnon est alerté",
+    "L'Atelier des Tisserands : le cône de lumière de la Garde dans le brouillard",
+    "Le Presbytère Saint-Martin : otages, geôliers et portes verrouillées",
+    "Écran titre : campagne à un ou deux joueurs",
+    "La Garde : la confiance des quatre corps intermédiaires et les trois interventions",
+    "Briefing : huit équipements, trois par agent, selon les crédits gagnés",
+    "Synthèse : l'indice de justesse sur quatre axes et sa justification",
+    "Le graphique de confiance au fil des missions",
+    "Le menu Pause commun de la salle de jeux"
   ]
 };
