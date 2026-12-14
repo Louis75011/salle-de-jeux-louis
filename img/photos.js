@@ -119,5 +119,16 @@ window.PHOTOS = {
     "Synthèse : l'indice de justesse sur quatre axes et sa justification",
     "Le graphique de confiance au fil des missions",
     "Le menu Pause commun de la salle de jeux"
+  ],
+  "secret-of-latinus": [
+    "Écran titre : nouvelle partie, continuer, options, commandes et crédits",
+    "L'atelier de restauration : la sphère armillaire d'orichalque s'éveille",
+    "Le marais des Carnutes : Léo et Argos, son chien, au réveil",
+    "Un sanglier dans le marais : Léo frappe, Argos mord",
+    "Diviciacos, le druide, sur le seuil de Bibracte",
+    "Gobannos, le forgeron, et son enclume chaude",
+    "Le menu en anneau : armes, alchimie, objets et comportement d'Argos",
+    "Bibracte-des-Brumes : huttes de chaume sous la palissade",
+    "Le menu Pause commun de la salle de jeux"
   ]
 };
