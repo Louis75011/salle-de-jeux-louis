@@ -12,12 +12,12 @@
 <meta property="og:title" content="La salle de jeux de Louis">
 <meta property="og:description" content="Jeux gratuits dans le navigateur : choisir, jouer. Clavier, manette ou tactile.">
 <meta property="og:url" content="https://salle-de-jeux-louis.vercel.app/">
-<meta property="og:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=8">
+<meta property="og:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=9">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mosaïque des douze jeux de La salle de jeux de Louis">
+<meta property="og:image:alt" content="Mosaïque des treize jeux de La salle de jeux de Louis">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=8">
+<meta name="twitter:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3af21'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%230b1020'/%3E%3C/svg%3E">
 <style>
   :root { color-scheme: dark; --ink: #eef1fb; --soft: #a9b2d0; --bg: #0b1020; --panel: #141b33; }
@@ -69,9 +69,9 @@
   @media (min-width: 640px) { body.compact ul { --par: 3; --gap: 12px; } }
   @media (min-width: 1200px) { body.compact ul { --par: 4; } }
   @media (min-width: 1600px) { body.compact ul { --par: 5; } }
-  /* Blocs de six cartes, donc trois par rangée (3+3) ; sa largeur est réduite pour que les cartes gardent la taille des autres blocs */
-  @media (min-width: 1200px) { body.compact section[aria-labelledby="bloc-action"] ul, body.compact section[aria-labelledby="bloc-role"] ul { --par: 3; width: calc((3 * 100% - var(--gap)) / 4); margin-inline: auto; } }
-  @media (min-width: 1600px) { body.compact section[aria-labelledby="bloc-action"] ul, body.compact section[aria-labelledby="bloc-role"] ul { width: calc((3 * 100% - 2 * var(--gap)) / 5); } }
+  /* Bloc de six cartes, donc trois par rangée (3+3) ; sa largeur est réduite pour que les cartes gardent la taille de l'autre bloc (sept cartes) */
+  @media (min-width: 1200px) { body.compact section[aria-labelledby="bloc-action"] ul { --par: 3; width: calc((3 * 100% - var(--gap)) / 4); margin-inline: auto; } }
+  @media (min-width: 1600px) { body.compact section[aria-labelledby="bloc-action"] ul { width: calc((3 * 100% - 2 * var(--gap)) / 5); } }
   body.compact .card h3 { font-size: 1.02rem; }
   body.compact .genre { font-size: .78rem; }
   body.compact .card { position: relative; }
@@ -384,6 +384,21 @@
     </a>
     <button type="button" class="show" data-game="secret-of-latinus" aria-haspopup="dialog" aria-label="Présentation de Secret of Latinus">Présentation</button>
     <a class="local" data-folder="secret-of-latinus" hidden>Copie locale</a>
+  </li>
+
+  <li style="--accent: #ffe14d">
+    <a class="card" href="https://chocobo-odyssey.vercel.app">
+      <div class="art" aria-hidden="true"><img src="img/chocobo-odyssey/vignette.jpg" width="640" height="360" alt=""></div>
+      <div class="body">
+        <h3>Chocobo Odyssey</h3>
+        <p class="genre">Simili des jeux de chocobos de Final Fantasy VII, IX et X</p>
+        <p class="text">RPG d'élevage, fouille, courses de chariots, Donjon Mystère et Plateau Party-Game.</p>
+        <div class="tags"><span>1 à 4 joueurs (Local &amp; IA)</span><span>Sauvegarde auto</span><span>Chiptune</span><span>Manette</span></div>
+        <div class="play">Jouer</div>
+      </div>
+    </a>
+    <button type="button" class="show" data-game="chocobo-odyssey" aria-haspopup="dialog" aria-label="Présentation de Chocobo Odyssey">Présentation</button>
+    <a class="local" data-folder="chocobo-odyssey" hidden>Copie locale</a>
   </li>
 </ul>
 </section>

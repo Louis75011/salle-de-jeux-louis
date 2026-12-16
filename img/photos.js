@@ -130,5 +130,16 @@ window.PHOTOS = {
     "Le menu en anneau : armes, alchimie, objets et comportement d'Argos",
     "Bibracte-des-Brumes : huttes de chaume sous la palissade",
     "Le menu Pause commun de la salle de jeux"
+  ],
+  "chocobo-odyssey": [
+    "L'archipel de Coerthas : six lieux et des trésors à picorer",
+    "À l'étable : plumages, chariots et légumes",
+    "Grand Prix des Chariots, à deux contre les ordinateurs",
+    "Slalom aux Ballons : attrapez-les, évitez les oiseaux",
+    "Creuse ! Chocobo ! : suivez le cri jusqu'au coffre",
+    "Donjon Mystère : deux chocobos dans le brouillard",
+    "Le plateau : dés, Gils et Étoiles de Cristal",
+    "Chez le marchand Mog : vendez vos reliques",
+    "La fin : l'abbé Benoît vous attend à la Citadelle"
   ]
 };
