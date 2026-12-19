@@ -728,7 +728,7 @@ window.JEUX = [
     mode.setAttribute('aria-pressed', String(compact));
     mode.textContent = compact ? 'Affichage : compact' : 'Affichage : complet';
   }
-  set_mode(store_get(PREFS.mode) === 'compact');
+  set_mode(store_get(PREFS.mode) !== 'complet');  // compact by default; the visitor's choice is remembered
   mode.addEventListener('click', () => {
     const compact = !document.body.classList.contains('compact');
     set_mode(compact);
