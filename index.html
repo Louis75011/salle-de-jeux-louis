@@ -567,7 +567,10 @@ window.JEUX = [
     li.style.setProperty('--accent', g.couleur);
     const card = el('a', { class: 'card', href: g.url });
     const art = el('div', { class: 'art', 'aria-hidden': 'true' });
-    art.appendChild(el('img', { src: 'img/' + g.dossier + '/vignette.jpg', width: '640', height: '360', alt: '', loading: 'lazy' }));
+    // Still cover: the game's official banner (the one shown when its link is shared); the thumbnail if it is missing
+    const cover = el('img', { src: 'img/' + g.dossier + '/banniere.jpg', width: '1200', height: '630', alt: '', loading: 'lazy' });
+    cover.addEventListener('error', () => { cover.src = 'img/' + g.dossier + '/vignette.jpg'; }, { once: true });
+    art.appendChild(cover);
     const body = el('div', { class: 'body' });
     body.appendChild(el('h3', null, g.titre));
     body.appendChild(el('p', { class: 'genre' }, g.simili));
@@ -789,22 +792,30 @@ window.JEUX = [
     if (Math.abs(distance) > 40) show_photo(distance < 0 ? 1 : -1);
   });
 
-  // ---- Slideshow on the cards: one card changes at a time, through all its pictures ----
+  // ---- Cards: a still cover (vignette) at rest; the pictures run on hover, on focus, or, on touch screens, for the card in the middle of the screen ----
   let slides = [];
   let watcher = null;
-  let slide_timer = null;
+  let band = null;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const can_hover = window.matchMedia('(hover: hover)');
+  const SLIDE_MS = 1300;
+  // The first card is focused on arrival: it only plays once the player has really moved (key or pad), never by itself
+  let navigated = false;
+  document.addEventListener('keydown', () => { navigated = true; }, { once: true });
 
   function advance(slide) {
+    const token = slide.token;
     const next = (slide.at + 1) % slide.count;
     const picture = new Image();
     picture.alt = '';
     picture.onload = () => {
-      if (!slide.frame.isConnected) return;
+      if (token !== slide.token || !slide.frame.isConnected) return;
       slide.at = next;
       slide.frame.appendChild(picture);
       picture.getBoundingClientRect();  // start the fade from transparent
       picture.classList.add('on');
       setTimeout(() => {
+        if (token !== slide.token) return;
         while (slide.frame.children.length > 1 && slide.frame.firstElementChild !== picture) {
           slide.frame.firstElementChild.remove();
         }
@@ -813,35 +824,82 @@ window.JEUX = [
     picture.src = 'img/' + slide.folder + '/v' + (next + 1) + '.jpg';
   }
 
+  function play(slide) {
+    if (slide.timer || reduced.matches) return;
+    advance(slide);
+    slide.timer = setInterval(() => { if (!document.hidden && !viewer.open) advance(slide); }, SLIDE_MS);
+  }
+
+  function rest(slide) {
+    if (slide.timer) { clearInterval(slide.timer); slide.timer = null; }
+    slide.token += 1;
+    if (slide.at === -1 && slide.frame.children.length === 1) return;
+    const cover = new Image();
+    cover.alt = '';
+    cover.src = slide.cover;
+    slide.frame.replaceChildren(cover);
+    slide.at = -1;  // -1 = the cover is showing; the first picture shown is v1
+  }
+
+  // Touch: the card whose centre is nearest the middle of the screen plays; its description shows too
+  function pick_centre() {
+    const middle = window.innerHeight / 2;
+    let best = null;
+    let gap = Infinity;
+    slides.forEach((slide) => {
+      if (!slide.inband) return;
+      const box = slide.frame.getBoundingClientRect();
+      const d = Math.abs(box.top + box.height / 2 - middle);
+      if (d < gap) { gap = d; best = slide; }
+    });
+    slides.forEach((slide) => {
+      if (slide === best) { play(slide); slide.card.classList.add('peek'); }
+      else { rest(slide); slide.card.classList.remove('peek'); }
+    });
+  }
+
   function setup_slides() {
-    if (slide_timer) clearInterval(slide_timer);
+    slides.forEach(rest);
     if (watcher) watcher.disconnect();
-    slides = Array.from(container.querySelectorAll('.show')).map((button) => ({
-      folder: button.dataset.game,
-      frame: button.parentElement.querySelector('.art'),
-      count: (photos[button.dataset.game] || []).length,
-      at: 0,
-      visible: true
-    })).filter((slide) => slide.count > 1);
-    if ('IntersectionObserver' in window) {
-      watcher = new IntersectionObserver((entries) => entries.forEach((entry) => {
-        const slide = slides.find((s) => s.frame === entry.target);
-        if (slide) slide.visible = entry.isIntersecting;
-      }));
+    slides = Array.from(container.querySelectorAll('.show')).map((button) => {
+      const item = button.parentElement;
+      const frame = item.querySelector('.art');
+      const first = frame.querySelector('img');
+      return {
+        folder: button.dataset.game,
+        frame,
+        card: item.querySelector('.card'),
+        item,
+        cover: first ? first.getAttribute('src') : '',
+        count: (photos[button.dataset.game] || []).length,
+        at: -1,
+        token: 0,
+        timer: null,
+        inband: false
+      };
+    }).filter((slide) => slide.count > 1 && slide.cover);
+    if (can_hover.matches) {
+      slides.forEach((slide) => {
+        slide.item.addEventListener('pointerenter', (event) => { if (event.pointerType !== 'touch') play(slide); });
+        slide.item.addEventListener('pointerleave', () => { if (!(navigated && document.activeElement === slide.card)) rest(slide); });
+        slide.card.addEventListener('focus', () => { if (navigated) play(slide); });
+        slide.card.addEventListener('blur', () => { if (!slide.item.matches(':hover')) rest(slide); });
+      });
+    } else if ('IntersectionObserver' in window) {
+      watcher = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const slide = slides.find((s) => s.frame === entry.target);
+          if (slide) slide.inband = entry.isIntersecting;
+        });
+        pick_centre();
+      }, { rootMargin: '-35% 0px -35% 0px', threshold: 0 });
       slides.forEach((slide) => watcher.observe(slide.frame));
-    }
-    if (slides.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let turn = 0;
-      slide_timer = setInterval(() => {
-        const slide = slides[turn % slides.length];
-        turn += 1;
-        if (!document.hidden && !viewer.open && slide.visible) advance(slide);
-      }, Math.round(2000 / slides.length));  // each card changes every 2 s, staggered
     }
   }
 
   // ---- Navigation au clavier et à la manette ----
   function move(step) {
+    navigated = true;
     const cards = all_cards();
     if (!cards.length) return false;
     const index = cards.indexOf(document.activeElement);
@@ -852,6 +910,7 @@ window.JEUX = [
 
   // Up and down: the card of the nearest row above or below whose centre is closest (works across the groups).
   function move_vertical(direction) {
+    navigated = true;
     const cards = all_cards();
     const index = cards.indexOf(document.activeElement);
     if (index < 0) { if (cards[0]) cards[0].focus(); return !!cards[0]; }
