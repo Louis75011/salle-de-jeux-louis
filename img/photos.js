@@ -175,4 +175,28 @@ window.PHOTOS = {
     "L'arbre de techniques : trois branches par monstre",
     "Face au gardien du sommet : le combat de gardien"
   ]
+,
+  "machina-sancta-automata": [
+    "Écran titre : Machina Sancta, Chronica Automatorum",
+    "Le camp : prochaine étape, troupe et charge des automates",
+    "La fiche d'un automate : corps, Mot saint et compétences",
+    "L'atelier : choisir un corps avant d'y inscrire un Mot",
+    "Une scène écrite avant la bataille, portraits à l'appui",
+    "Sur le pont : plateau en relief, ordre des tours et commandes",
+    "Duel contre Mérovine dans l'arène de la fonderie",
+    "La grande nef : hauteurs, dos et flancs, zone de sort",
+    "Le duel à deux : choix du terrain et des compagnies"
+  ]
+,
+  "mare-stellarum-filius-viatoris": [
+    "Écran titre : la mer des étoiles et un voilier",
+    "Le prologue : l'enfant recueilli par le village",
+    "Vicus Cadentis : les premiers pas dans le village",
+    "La cité marchande : boutiques, quêtes et ateliers",
+    "Un donjon de la forêt, ses bêtes et son autel",
+    "Combat en temps réel : technique à trois compagnons",
+    "Face à un gardien : motifs et phases du combat",
+    "La forge : recettes, ingrédients et chef-d'œuvre",
+    "La carte des mondes de Terra Nova"
+  ]
 };
