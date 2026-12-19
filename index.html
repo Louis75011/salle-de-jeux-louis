@@ -15,12 +15,12 @@
 <meta property="og:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=9">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Mosaïque des treize jeux de La salle de jeux de Louis">
+<meta property="og:image:alt" content="Mosaïque des jeux de La salle de jeux de Louis">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://salle-de-jeux-louis.vercel.app/img/partage.jpg?v=9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f3af21'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%230b1020'/%3E%3C/svg%3E">
 <style>
-  :root { color-scheme: dark; --ink: #eef1fb; --soft: #a9b2d0; --bg: #0b1020; --panel: #141b33; }
+  :root { color-scheme: dark; --ink: #eef1fb; --soft: #a9b2d0; --bg: #0b1020; --panel: #141b33; --or: #f3af21; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
@@ -33,13 +33,52 @@
     align-items: center;
     padding: 24px 20px 32px;
   }
-  header { text-align: center; margin-bottom: 20px; }
+  header { text-align: center; margin-bottom: 18px; }
   h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.3rem); letter-spacing: .02em; }
   header p { margin: 6px 0 0; color: var(--soft); }
-  /* Deux blocs titrés ; dans chacun, les cartes se rangent par rangées centrées (--par cartes par rangée) */
-  .blocs { width: 100%; max-width: 1260px; display: flex; flex-direction: column; gap: 40px; }
-  .bloc-tete { margin: 0 0 14px; text-align: center; }
-  .bloc-tete h2 { margin: 0; font-size: clamp(1.15rem, 2.6vw, 1.5rem); letter-spacing: .02em; }
+  .cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Barre de tri et de filtre */
+  .barre { width: 100%; max-width: 1260px; margin: 0 0 22px; display: flex; flex-direction: column; gap: 12px; }
+  .haut { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+  .recherche {
+    flex: 1 1 220px; max-width: 340px; min-height: 40px; padding: 8px 16px; font: inherit; font-size: .92rem;
+    color: var(--ink); background: #0f1630; border: 2px solid #3a4576; border-radius: 999px;
+  }
+  .recherche::placeholder { color: #7f89ad; }
+  .recherche:focus-visible { outline: 3px solid var(--ink); }
+  .puce {
+    min-height: 38px; padding: 6px 15px; font: inherit; font-size: .88rem; color: var(--ink);
+    background: #222b50; border: 2px solid #3a4576; border-radius: 999px; cursor: pointer;
+  }
+  .puce:hover { border-color: #5a67a6; }
+  .puce[aria-pressed="true"], .puce[aria-expanded="true"] { border-color: var(--or); background: #2d3768; }
+  .puce:focus-visible { outline: 3px solid var(--ink); }
+  .puce .n { display: inline-block; min-width: 1.4em; margin-left: 6px; padding: 0 6px; border-radius: 999px; background: var(--or); color: #0b1020; font-size: .78rem; font-weight: 700; }
+  .puce .n:empty { display: none; }
+  /* Fenêtre « Trier et filtrer » : les jeux restent affichés derrière, les choix s'appliquent tout de suite */
+  #tri { --accent: var(--or); width: min(860px, calc(100vw - 20px)); overflow-y: auto; }
+  #tri h2 { margin: 0 0 4px; }
+  #tri .bar { position: sticky; bottom: -14px; margin: 0 -14px -14px; padding: 12px 14px 14px; background: var(--panel); border-top: 1px solid #26305a; }
+  #tri .sous { margin: 0 0 14px; text-align: center; color: var(--soft); font-size: .9rem; }
+  .filtres { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px 28px; padding: 4px 4px 16px; }
+  .filtres fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .filtres legend { padding: 0; margin-bottom: 8px; color: var(--soft); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .puces { display: flex; flex-wrap: wrap; gap: 8px; }
+  .etat { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px; color: var(--soft); font-size: .88rem; }
+  .etat .puce { min-height: 32px; padding: 3px 12px; font-size: .82rem; }
+  .etat .puce[hidden] { display: none; }
+  @media (pointer: coarse) { .puce { min-height: 44px; } .etat .puce { min-height: 40px; } .recherche { min-height: 44px; } }
+
+  /* Les groupes : un titre, puis des rangées centrées (--par cartes par rangée) */
+  .groupes { width: 100%; max-width: 1260px; display: flex; flex-direction: column; gap: 40px; }
+  .groupe-tete { margin: 0 0 14px; text-align: center; }
+  .groupe-tete h2 { margin: 0; font-size: clamp(1.15rem, 2.6vw, 1.5rem); letter-spacing: .02em; }
+  .groupe-tete .nb { color: var(--soft); font-size: .8em; font-weight: 400; }
+  @media (max-width: 639px) {
+    .groupes { gap: 26px; }
+    .groupe-tete { position: sticky; top: 0; z-index: 3; margin: 0 -20px 12px; padding: 8px 20px; background: rgba(11, 16, 32, .94); }
+  }
   ul {
     list-style: none;
     margin: 0;
@@ -55,23 +94,18 @@
   ul > li { flex: 0 0 calc((100% - (var(--par) - 1) * var(--gap)) / var(--par)); }
   @media (min-width: 640px) { ul { --par: 2; } }
   @media (min-width: 1000px) { ul { --par: 3; --gap: 20px; } }
+  .vide { margin: 30px 0; color: var(--soft); text-align: center; }
+  .vide .puce { margin-top: 12px; }
 
   /* Affichage compact (réglage) : trois cartes par rangée (quatre dès 1200 px, cinq dès 1600 px), les autres s'estompent au survol,
      le texte apparaît sur l'image. */
-  .mode {
-    margin-top: 10px; padding: 6px 14px; font: inherit; font-size: .85rem;
-    color: var(--ink); background: #222b50; border: 2px solid #3a4576; border-radius: 999px; cursor: pointer;
-  }
-  .mode[aria-pressed="true"] { border-color: #f3af21; }
-  .mode:focus-visible { outline: 3px solid var(--ink); }
+  .mode[aria-pressed="true"] { border-color: var(--or); }
   @media (max-width: 639px) { .mode { display: none; } }
-  body.compact .blocs { max-width: 1560px; gap: 30px; }
+  body.compact .groupes, body.compact .barre { max-width: 1560px; }
+  body.compact .groupes { gap: 30px; }
   @media (min-width: 640px) { body.compact ul { --par: 3; --gap: 12px; } }
   @media (min-width: 1200px) { body.compact ul { --par: 4; } }
   @media (min-width: 1600px) { body.compact ul { --par: 5; } }
-  /* Bloc de six cartes, donc trois par rangée (3+3) ; sa largeur est réduite pour que les cartes gardent la taille de l'autre bloc (sept cartes) */
-  @media (min-width: 1200px) { body.compact section[aria-labelledby="bloc-action"] ul { --par: 3; width: calc((3 * 100% - var(--gap)) / 4); margin-inline: auto; } }
-  @media (min-width: 1600px) { body.compact section[aria-labelledby="bloc-action"] ul { width: calc((3 * 100% - 2 * var(--gap)) / 5); } }
   body.compact .card h3 { font-size: 1.02rem; }
   body.compact .genre { font-size: .78rem; }
   body.compact .card { position: relative; }
@@ -117,7 +151,7 @@
   .tags { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; }
   .card { -webkit-touch-callout: none; }
   .tags span { font-size: .75rem; padding: 3px 8px; border-radius: 99px; background: #222b50; }
-  /* Le bouton Jouer est toujours plaqué en bas de la carte, quelle que soit la longueur du texte */
+  /* Le bouton Jouer est toujours plaqué en bas de la carte, quelle que soit la longueur du titre, du genre et du texte */
   .play {
     margin-top: auto;
     padding: 9px;
@@ -184,7 +218,7 @@
     padding: 6px 14px; font-size: .85rem; color: var(--ink); background: #222b50;
     border: 2px solid #3a4576; border-radius: 999px; text-decoration: none;
   }
-  footer .site:hover, footer .site:focus-visible { border-color: #f3af21; outline: none; }
+  footer .site:hover, footer .site:focus-visible { border-color: var(--or); outline: none; }
   footer .site:focus-visible { outline: 3px solid var(--ink); }
   @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
 </style>
@@ -193,225 +227,50 @@
 <header>
   <h1>La salle de jeux</h1>
   <p>Jeux gratuits dans le navigateur. Choisir, jouer.</p>
-  <button type="button" class="mode" id="mode" aria-pressed="false">Affichage : complet</button>
 </header>
 
-<main class="blocs">
-<section aria-labelledby="bloc-action">
-<div class="bloc-tete"><h2 id="bloc-action">Action et plateformes, souvent à deux</h2></div>
-<ul>
-  <li style="--accent: #8fd65a">
-    <a class="card" href="https://bataille-champions.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/bataille-champions/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>Bataille des Champions</h3>
-        <p class="genre">Simili du mode Bataille de Super Mario, sur Super Nintendo</p>
-        <p class="text">Frapper le dessous des plateformes pour renverser les monstres. 7 héros, 6 arènes, contre l'IA, à deux ou à distance.</p>
-        <div class="tags"><span>1 ou 2 joueurs</span><span>En ligne</span><span>Manette</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="bataille-champions" aria-haspopup="dialog" aria-label="Présentation de Bataille des Champions">Présentation</button>
-    <a class="local" data-folder="bataille-champions" hidden>Copie locale</a>
-  </li>
+<div class="barre" id="barre" role="search" aria-label="Trier et filtrer les jeux">
+  <div class="haut">
+    <button type="button" class="puce" id="panneau" aria-haspopup="dialog">Trier et filtrer<span class="n" id="actifs"></span></button>
+    <input type="search" class="recherche" id="q" placeholder="Rechercher un jeu" aria-label="Rechercher un jeu par son nom ou son simili" autocomplete="off" enterkeyhint="search">
+    <button type="button" class="puce mode" id="mode" aria-pressed="false">Affichage : complet</button>
+  </div>
+  <div class="etat">
+    <span id="compte" aria-live="polite"></span>
+    <button type="button" class="puce" id="raz" hidden>Tout afficher</button>
+  </div>
+</div>
 
-  <li style="--accent: #ff8a5c">
-    <a class="card" href="https://frater-fortis-legio-invicta.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/frater-fortis-legio-invicta/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>Frater Fortis : Legio Invicta</h3>
-        <p class="genre">Simili de Broforce, dans une légion romaine</p>
-        <p class="text">Run-and-gun 2D rétro : 8 héros, 5 niveaux et une arène de survie, décors destructibles, fuite en hélicoptère.</p>
-        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="frater-fortis-legio-invicta" aria-haspopup="dialog" aria-label="Présentation de Frater Fortis : Legio Invicta">Présentation</button>
-    <a class="local" data-folder="frater-fortis-legio-invicta" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #ee6c8a">
-    <a class="card" href="https://cursus-honorum-ludus-insidiarum.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/cursus-honorum-ludus-insidiarum/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>Cursus Honorum : Ludus Insidiarum</h3>
-        <p class="genre">Simili d'Ultimate Chicken Horse, dans la Rome des honneurs</p>
-        <p class="text">Poser pièges et ponts à tour de rôle, puis courir au drapeau. Un arbre de six niveaux, des IA à trois niveaux, jusqu'à quatre joueurs sur un écran.</p>
-        <div class="tags"><span>1 à 4 joueurs</span><span>Manette</span><span>Clavier</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="cursus-honorum-ludus-insidiarum" aria-haspopup="dialog" aria-label="Présentation de Cursus Honorum : Ludus Insidiarum">Présentation</button>
-    <a class="local" data-folder="cursus-honorum-ludus-insidiarum" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #6fb1ff">
-    <a class="card" href="https://turris-invicta.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/turris-invicta/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>Turris Invicta : Les Archers du Rempart</h3>
-        <p class="genre">Simili de TowerFall Ascension, sur les remparts de Rome</p>
-        <p class="text">Archers sur une arène sans bords : trois flèches au carquois, rebond sur les murs, esquive, flèches rattrapées au vol. Dix étages avec deux boss en Aventure, duels contre l'IA ou à deux, armurerie à écus.</p>
-        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Clavier</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="turris-invicta" aria-haspopup="dialog" aria-label="Présentation de Turris Invicta : Les Archers du Rempart">Présentation</button>
-    <a class="local" data-folder="turris-invicta" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #e5484d">
-    <a class="card" href="https://gladius-arcis-custodes-civitatis.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/gladius-arcis/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>Gladius Arcis : Custodes Civitatis</h3>
-        <p class="genre">Simili de Thy Sword, à la défense de la Citadelle</p>
-        <p class="text">Glaive, bouclier et arc : trois ordres, huit étapes avec deux salles au choix, des boss et une Lice d'Honneur en duel ou en survie. Armurier entre les étapes.</p>
-        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Clavier</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="gladius-arcis" aria-haspopup="dialog" aria-label="Présentation de Gladius Arcis : Custodes Civitatis">Présentation</button>
-    <a class="local" data-folder="gladius-arcis" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #7c83ff">
-    <a class="card" href="https://arx-citharoedi-salus-rockstarii.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/arx-citharoedi-salus-rockstarii/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>Arx Citharoedi : Salus Rockstarii</h3>
-        <p class="genre">Simili de Rogue Star Rescue, en vue de haut 3D</p>
-        <p class="text">Défendre deux réacteurs au tir, aux cartes et en tourelles : mode Action en temps réel ou mode Stratégie au tour par tour, quatre héros, quatre arènes, des boss annoncés et un assaut sans fin. Un ou deux héros sur un écran.</p>
-        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Clavier</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="arx-citharoedi-salus-rockstarii" aria-haspopup="dialog" aria-label="Présentation de Arx Citharoedi : Salus Rockstarii">Présentation</button>
-    <a class="local" data-folder="arx-citharoedi-salus-rockstarii" hidden>Copie locale</a>
-  </li>
-
-</ul>
-</section>
-
-<section aria-labelledby="bloc-role">
-<div class="bloc-tete"><h2 id="bloc-role">Rôle, cartes et stratégie, souvent en solo</h2></div>
-<ul>
-  <li style="--accent: #f6c453">
-    <a class="card" href="https://trias-balambiana.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/trias-balambiana/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>Trias Balambiana</h3>
-        <p class="genre">Simili de Triple Triad, le jeu de cartes de Final Fantasy VIII</p>
-        <p class="text">100 cartes, 14 salles et 30 duellistes classés du niveau I au niveau X. Paquets, achats à l'unité et revente des doublons.</p>
-        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="trias-balambiana" aria-haspopup="dialog" aria-label="Présentation de Trias Balambiana">Présentation</button>
-    <a class="local" data-folder="trias-balambiana" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #45d6c8">
-    <a class="card" href="https://abyss-ball-mare-nostrum.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/abyss-ball-mare-nostrum/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>ABYSS BALL : Mare Nostrum</h3>
-        <p class="genre">Simili de Blitzball (Final Fantasy X) et Captain Tsubasa V</p>
-        <p class="text">Sport-RPG sous l'eau : duels tactiques sur trois profondeurs, aventure, Coupe des Abysses ou match amical.</p>
-        <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="abyss-ball-mare-nostrum" aria-haspopup="dialog" aria-label="Présentation de ABYSS BALL : Mare Nostrum">Présentation</button>
-    <a class="local" data-folder="abyss-ball-mare-nostrum" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #d8d2c5">
-    <a class="card" href="https://castrum-aquilae-obsidio-montis.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/castrum-aquilae-obsidio-montis/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>Castrum Aquilae : Le Siège du Mont</h3>
-        <p class="genre">Simili du Fort Condor de Final Fantasy VII, sur un mont gardé par l'Aigle de saint Jean</p>
-        <p class="text">Engager des mercenaires, les placer sous la ligne, jouer du triangle des contres et tenir le Sanctuaire. Campagne en 12 batailles, escarmouche, duel au Donjon.</p>
-        <div class="tags"><span>Stratégie temps réel</span><span>Clavier</span><span>Manette</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="castrum-aquilae-obsidio-montis" aria-haspopup="dialog" aria-label="Présentation de Castrum Aquilae : Le Siège du Mont">Présentation</button>
-    <a class="local" data-folder="castrum-aquilae-obsidio-montis" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #c9a6ff">
-    <a class="card" href="https://insula-chartarum-bestiarium.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/insula-chartarum-bestiarium/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>Insula Chartarum</h3>
-        <p class="genre">Simili de Pokémon Trading Card Game, sur Game Boy</p>
-        <p class="text">Explorer deux mondes, défier 31 duellistes et bâtir son deck : 67 cartes, boosters, port et église.</p>
-        <div class="tags"><span>1 joueur</span><span>Manette</span><span>Tactile</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="insula-chartarum-bestiarium" aria-haspopup="dialog" aria-label="Présentation de Insula Chartarum">Présentation</button>
-    <a class="local" data-folder="insula-chartarum-bestiarium" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #e8a820">
-    <a class="card" href="https://arx-vigilia-custodia-civitatis.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/arx-vigilia-custodia-civitatis/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>Arx Vigilia : Custodia Civitatis</h3>
-        <p class="genre">Simili de Police Stories, en vue de dessus</p>
-        <p class="text">La Garde de la Cité intervient : sommer, désarmer, entraver, soigner. Trois missions, quatre corps intermédiaires dont il faut gagner la confiance, un bilan de justesse à la fin.</p>
-        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Clavier</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="arx-vigilia-custodia-civitatis" aria-haspopup="dialog" aria-label="Présentation de Arx Vigilia : Custodia Civitatis">Présentation</button>
-    <a class="local" data-folder="arx-vigilia-custodia-civitatis" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #d98a2b">
-    <a class="card" href="https://secret-of-latinus.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/secret-of-latinus/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>Secret of Latinus</h3>
-        <p class="genre">Simili de Secret of Evermore (Super Nintendo, 1995), en vue de dessus</p>
-        <p class="text">Léo, restaurateur d'art, et son chien Argos traversent le marais des Carnutes et Bibracte-des-Brumes : pistage, alchimie sans mana, menu en anneau. Sauvegarde automatique, musique composée par le code.</p>
-        <div class="tags"><span>1 ou 2 joueurs</span><span>Manette</span><span>Clavier</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="secret-of-latinus" aria-haspopup="dialog" aria-label="Présentation de Secret of Latinus">Présentation</button>
-    <a class="local" data-folder="secret-of-latinus" hidden>Copie locale</a>
-  </li>
-
-  <li style="--accent: #ffe14d">
-    <a class="card" href="https://chocobo-odyssey.vercel.app">
-      <div class="art" aria-hidden="true"><img src="img/chocobo-odyssey/vignette.jpg" width="640" height="360" alt=""></div>
-      <div class="body">
-        <h3>Chocobo Odyssey</h3>
-        <p class="genre">Simili des jeux de chocobos de Final Fantasy VII, IX et X</p>
-        <p class="text">RPG d'élevage, fouille, courses de chariots, Donjon Mystère et Plateau Party-Game.</p>
-        <div class="tags"><span>1 à 4 joueurs (Local &amp; IA)</span><span>Sauvegarde auto</span><span>Chiptune</span><span>Manette</span></div>
-        <div class="play">Jouer</div>
-      </div>
-    </a>
-    <button type="button" class="show" data-game="chocobo-odyssey" aria-haspopup="dialog" aria-label="Présentation de Chocobo Odyssey">Présentation</button>
-    <a class="local" data-folder="chocobo-odyssey" hidden>Copie locale</a>
-  </li>
-</ul>
-</section>
+<main class="groupes" id="groupes">
+  <noscript><p class="vide">Cette page a besoin de JavaScript pour afficher la liste des jeux.</p></noscript>
 </main>
 
 <footer>
-  Manette : croix ou stick pour choisir, A pour jouer, Y pour la présentation, X pour l'affichage.<br>
+  Manette : croix ou stick pour choisir, A pour jouer, Y pour la présentation, X pour l'affichage, L1 et R1 pour regrouper, Select pour trier et filtrer.<br>
+  Clavier : flèches pour choisir, / pour chercher, G pour regrouper.<br>
   Hommages amateurs, gratuits et non officiels, sans lien avec les éditeurs des jeux cités.<br>
   <div class="signature">
     <a class="site" href="https://arx-systema.fr">arx-systema.fr</a>
     <strong>Louis Rouanet</strong>
   </div>
 </footer>
+
+<dialog id="tri" aria-labelledby="tri-titre">
+  <h2 id="tri-titre">Trier et filtrer</h2>
+  <p class="sous" id="compte-tri" aria-live="polite"></p>
+  <div class="filtres" id="filtres">
+    <fieldset><legend>Regrouper par</legend><div class="puces" id="p-groupe" role="group" aria-label="Regrouper par"></div></fieldset>
+    <fieldset><legend>Trier</legend><div class="puces" id="p-tri" role="group" aria-label="Trier"></div></fieldset>
+    <fieldset><legend>Genre</legend><div class="puces" id="p-genre" role="group" aria-label="Filtrer par genre"></div></fieldset>
+    <fieldset><legend>Joueurs</legend><div class="puces" id="p-joueurs" role="group" aria-label="Filtrer par nombre de joueurs"></div></fieldset>
+    <fieldset><legend>Où jouer</legend><div class="puces" id="p-mode" role="group" aria-label="Filtrer par mode de jeu"></div></fieldset>
+    <fieldset><legend>Commandes</legend><div class="puces" id="p-cmd" role="group" aria-label="Filtrer par commandes (toutes celles choisies)"></div></fieldset>
+  </div>
+  <div class="bar">
+    <button type="button" id="raz-tri">Tout afficher</button>
+    <button type="button" id="tri-ok">Voir les jeux</button>
+  </div>
+</dialog>
 
 <dialog id="viewer" aria-labelledby="viewer-title">
   <h2 id="viewer-title"></h2>
@@ -426,52 +285,446 @@
 </dialog>
 
 <script src="img/photos.js"></script>
+<script id="donnees">
+// La salle de jeux : la liste des jeux, une entrée par jeu, dans l'ordre de la salle (ordre par défaut).
+//
+// Pour ajouter un jeu : une entrée ici (à la fin), ses images dans img/<dossier>/ (vignette.jpg, 1..9.jpg, v1..v9.jpg)
+// et ses légendes dans img/photos.js. Rien d'autre à toucher : le tri, les filtres, les étiquettes et le compteur en découlent.
+//
+// Champs
+//   dossier   nom du dossier d'images (et de la copie locale) ; clé de img/photos.js
+//   url       adresse du jeu en ligne
+//   titre, simili, texte   textes de la carte (pas de tiret long)
+//   couleur   couleur d'accent de la carte
+//   genre     groupe principal : action | baston | rpg | tactique | cartes | sport
+//   aussi     autres genres (filtre seulement), liste éventuellement vide
+//   joueurs   [mini, maxi] sur un même écran
+//   ligne     vrai si une partie en ligne existe
+//   manette, clavier, tactile   commandes prises en charge (clavier : seulement si la carte le disait)
+//   extras    étiquettes libres en plus (facultatif)
+//   ajout     date d'entrée à la salle (AAAA-MM-JJ) ; pour les cinq premiers jeux, le 07/12/2026 (date d'origine non consignée)
+window.JEUX = [
+  {
+    dossier: "bataille-champions", url: "https://bataille-champions.vercel.app",
+    titre: "Bataille des Champions",
+    simili: "Simili du mode Bataille de Super Mario, sur Super Nintendo",
+    texte: "Frapper le dessous des plateformes pour renverser les monstres. 7 héros, 6 arènes, contre l'IA, à deux ou à distance.",
+    couleur: "#8fd65a", genre: "baston", aussi: ["action"], joueurs: [1, 2], ligne: true,
+    manette: true, clavier: false, tactile: true, ajout: "2026-12-07"
+  },
+  {
+    dossier: "frater-fortis-legio-invicta", url: "https://frater-fortis-legio-invicta.vercel.app",
+    titre: "Frater Fortis : Legio Invicta",
+    simili: "Simili de Broforce, dans une légion romaine",
+    texte: "Run-and-gun 2D rétro : 8 héros, 5 niveaux et une arène de survie, décors destructibles, fuite en hélicoptère.",
+    couleur: "#ff8a5c", genre: "action", aussi: ["baston"], joueurs: [1, 2], ligne: false,
+    manette: true, clavier: false, tactile: true, ajout: "2026-12-07"
+  },
+  {
+    dossier: "cursus-honorum-ludus-insidiarum", url: "https://cursus-honorum-ludus-insidiarum.vercel.app",
+    titre: "Cursus Honorum : Ludus Insidiarum",
+    simili: "Simili d'Ultimate Chicken Horse, dans la Rome des honneurs",
+    texte: "Poser pièges et ponts à tour de rôle, puis courir au drapeau. Un arbre de six niveaux, des IA à trois niveaux, jusqu'à quatre joueurs sur un écran.",
+    couleur: "#ee6c8a", genre: "action", aussi: [], joueurs: [1, 4], ligne: false,
+    manette: true, clavier: true, tactile: true, ajout: "2026-12-10"
+  },
+  {
+    dossier: "turris-invicta", url: "https://turris-invicta.vercel.app",
+    titre: "Turris Invicta : Les Archers du Rempart",
+    simili: "Simili de TowerFall Ascension, sur les remparts de Rome",
+    texte: "Archers sur une arène sans bords : trois flèches au carquois, rebond sur les murs, esquive, flèches rattrapées au vol. Dix étages avec deux boss en Aventure, duels contre l'IA ou à deux, armurerie à écus.",
+    couleur: "#6fb1ff", genre: "baston", aussi: ["action"], joueurs: [1, 2], ligne: false,
+    manette: true, clavier: true, tactile: true, ajout: "2026-12-10"
+  },
+  {
+    dossier: "gladius-arcis", url: "https://gladius-arcis-custodes-civitatis.vercel.app",
+    titre: "Gladius Arcis : Custodes Civitatis",
+    simili: "Simili de Thy Sword, à la défense de la Citadelle",
+    texte: "Glaive, bouclier et arc : trois ordres, huit étapes avec deux salles au choix, des boss et une Lice d'Honneur en duel ou en survie. Armurier entre les étapes.",
+    couleur: "#e5484d", genre: "action", aussi: [], joueurs: [1, 2], ligne: false,
+    manette: true, clavier: true, tactile: true, ajout: "2026-12-13"
+  },
+  {
+    dossier: "arx-citharoedi-salus-rockstarii", url: "https://arx-citharoedi-salus-rockstarii.vercel.app",
+    titre: "Arx Citharoedi : Salus Rockstarii",
+    simili: "Simili de Rogue Star Rescue, en vue de haut 3D",
+    texte: "Défendre deux réacteurs au tir, aux cartes et en tourelles : mode Action en temps réel ou mode Stratégie au tour par tour, quatre héros, quatre arènes, des boss annoncés et un assaut sans fin. Un ou deux héros sur un écran.",
+    couleur: "#7c83ff", genre: "action", aussi: ["tactique"], joueurs: [1, 2], ligne: false,
+    manette: true, clavier: true, tactile: true, ajout: "2026-12-13"
+  },
+  {
+    dossier: "trias-balambiana", url: "https://trias-balambiana.vercel.app",
+    titre: "Trias Balambiana",
+    simili: "Simili de Triple Triad, le jeu de cartes de Final Fantasy VIII",
+    texte: "100 cartes, 14 salles et 30 duellistes classés du niveau I au niveau X. Paquets, achats à l'unité et revente des doublons.",
+    couleur: "#f6c453", genre: "cartes", aussi: [], joueurs: [1, 2], ligne: false,
+    manette: true, clavier: false, tactile: true, ajout: "2026-12-07"
+  },
+  {
+    dossier: "abyss-ball-mare-nostrum", url: "https://abyss-ball-mare-nostrum.vercel.app",
+    titre: "ABYSS BALL : Mare Nostrum",
+    simili: "Simili de Blitzball (Final Fantasy X) et Captain Tsubasa V",
+    texte: "Sport-RPG sous l'eau : duels tactiques sur trois profondeurs, aventure, Coupe des Abysses ou match amical.",
+    couleur: "#45d6c8", genre: "sport", aussi: ["rpg"], joueurs: [1, 1], ligne: false,
+    manette: true, clavier: false, tactile: true, ajout: "2026-12-07"
+  },
+  {
+    dossier: "castrum-aquilae-obsidio-montis", url: "https://castrum-aquilae-obsidio-montis.vercel.app",
+    titre: "Castrum Aquilae : Le Siège du Mont",
+    simili: "Simili du Fort Condor de Final Fantasy VII, sur un mont gardé par l'Aigle de saint Jean",
+    texte: "Engager des mercenaires, les placer sous la ligne, jouer du triangle des contres et tenir le Sanctuaire. Campagne en 12 batailles, escarmouche, duel au Donjon.",
+    couleur: "#d8d2c5", genre: "tactique", aussi: [], joueurs: [1, 1], ligne: false,
+    manette: true, clavier: true, tactile: true, extras: ["Stratégie temps réel"], ajout: "2026-12-11"
+  },
+  {
+    dossier: "insula-chartarum-bestiarium", url: "https://insula-chartarum-bestiarium.vercel.app",
+    titre: "Insula Chartarum",
+    simili: "Simili de Pokémon Trading Card Game, sur Game Boy",
+    texte: "Explorer deux mondes, défier 31 duellistes et bâtir son deck : 67 cartes, boosters, port et église.",
+    couleur: "#c9a6ff", genre: "cartes", aussi: ["rpg"], joueurs: [1, 1], ligne: false,
+    manette: true, clavier: false, tactile: true, ajout: "2026-12-07"
+  },
+  {
+    dossier: "arx-vigilia-custodia-civitatis", url: "https://arx-vigilia-custodia-civitatis.vercel.app",
+    titre: "Arx Vigilia : Custodia Civitatis",
+    simili: "Simili de Police Stories, en vue de dessus",
+    texte: "La Garde de la Cité intervient : sommer, désarmer, entraver, soigner. Trois missions, quatre corps intermédiaires dont il faut gagner la confiance, un bilan de justesse à la fin.",
+    couleur: "#e8a820", genre: "tactique", aussi: [], joueurs: [1, 2], ligne: false,
+    manette: true, clavier: true, tactile: false, ajout: "2026-12-14"
+  },
+  {
+    dossier: "secret-of-latinus", url: "https://secret-of-latinus.vercel.app",
+    titre: "Secret of Latinus",
+    simili: "Simili de Secret of Evermore (Super Nintendo, 1995), en vue de dessus",
+    texte: "Léo, restaurateur d'art, et son chien Argos traversent le marais des Carnutes et Bibracte-des-Brumes : pistage, alchimie sans mana, menu en anneau. Sauvegarde automatique, musique composée par le code.",
+    couleur: "#d98a2b", genre: "rpg", aussi: ["action"], joueurs: [1, 2], ligne: false,
+    manette: true, clavier: true, tactile: true, ajout: "2026-12-14"
+  },
+  {
+    dossier: "chocobo-odyssey", url: "https://chocobo-odyssey.vercel.app",
+    titre: "Chocobo Odyssey",
+    simili: "Simili des jeux de chocobos de Final Fantasy VII, IX et X",
+    texte: "RPG d'élevage, fouille, courses de chariots, Donjon Mystère et Plateau Party-Game.",
+    couleur: "#ffe14d", genre: "rpg", aussi: ["sport"], joueurs: [1, 4], ligne: false,
+    manette: true, clavier: false, tactile: true, extras: ["Sauvegarde auto", "Chiptune"], ajout: "2026-12-16"
+  }
+];
+// FIN DE LA LISTE DES JEUX (ajouter chaque nouveau jeu juste avant la ligne "];")
+</script>
 <script>
 (function () {
   'use strict';
 
-  const cards = Array.from(document.querySelectorAll('.card'));
+  const JEUX = window.JEUX || [];
+  const photos = window.PHOTOS || {};
+  const max_joueurs = (g) => g.joueurs[1];
 
-  // Touch screens: a long press on a card shows its description (the equivalent of the hover),
-  // without opening the game. Any new touch hides it again.
+  // ---- Définitions : genres, tranches de joueurs, modes, commandes, tris ----
+  const GENRES = [
+    { id: 'action', court: 'Action', titre: 'Action et plateformes' },
+    { id: 'baston', court: 'Baston', titre: 'Baston et arène' },
+    { id: 'rpg', court: 'Rôle', titre: 'Rôle et aventure' },
+    { id: 'tactique', court: 'Tactique', titre: 'Tactique, stratégie et défense' },
+    { id: 'cartes', court: 'Cartes', titre: 'Cartes et duels' },
+    { id: 'sport', court: 'Sport', titre: 'Sport et courses' }
+  ];
+  const JOUEURS = [
+    { id: 'solo', court: 'Solo seulement', test: (g) => max_joueurs(g) <= 1 },
+    { id: 'duo', court: 'Jouable à deux', test: (g) => max_joueurs(g) >= 2 },
+    { id: 'quatre', court: 'Jouable à 3 ou 4', test: (g) => max_joueurs(g) >= 3 }
+  ];
+  const MODES = [
+    { id: 'ecran', court: 'Même écran', test: (g) => max_joueurs(g) >= 2 },
+    { id: 'ligne', court: 'En ligne', test: (g) => !!g.ligne }
+  ];
+  const COMMANDES = [
+    { id: 'manette', court: 'Manette', test: (g) => !!g.manette },
+    { id: 'tactile', court: 'Tactile', test: (g) => !!g.tactile }
+  ];
+  const GROUPES = [
+    { id: 'genre', court: 'Genre', defs: GENRES.map((d) => ({ titre: d.titre, test: (g) => g.genre === d.id })) },
+    { id: 'joueurs', court: 'Joueurs', defs: [
+      { titre: 'Un seul joueur', test: (g) => max_joueurs(g) <= 1 },
+      { titre: 'Jusqu\u2019à deux joueurs', test: (g) => max_joueurs(g) === 2 },
+      { titre: 'Jusqu\u2019à quatre joueurs', test: (g) => max_joueurs(g) >= 3 }
+    ] },
+    { id: 'mode', court: 'Où jouer', defs: [
+      { titre: 'En ligne, ou sur un même écran', test: (g) => !!g.ligne },
+      { titre: 'À plusieurs sur un même écran', test: (g) => !g.ligne && max_joueurs(g) >= 2 },
+      { titre: 'Solo seulement', test: (g) => !g.ligne && max_joueurs(g) < 2 }
+    ] },
+    { id: 'aucun', court: 'Aucun', defs: null }
+  ];
+  const TRIS = [
+    { id: 'salle', court: 'Ordre de la salle', cmp: (a, b) => a.rang - b.rang },
+    { id: 'nom', court: 'Nom', cmp: (a, b) => a.g.titre.localeCompare(b.g.titre, 'fr') || a.rang - b.rang },
+    { id: 'recent', court: 'Plus récent', cmp: (a, b) => (a.g.ajout < b.g.ajout ? 1 : a.g.ajout > b.g.ajout ? -1 : b.rang - a.rang) },
+    { id: 'joueurs', court: 'Plus de joueurs', cmp: (a, b) => max_joueurs(b.g) - max_joueurs(a.g) || a.rang - b.rang }
+  ];
+
+  const plain = (text) => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  // ---- État : regroupement et tri se mémorisent ; les filtres vivent dans l'adresse (#...) ----
+  const PREFS = { groupe: 'salle_groupe', tri: 'salle_tri', mode: 'salle_affichage' };
+  const state = { groupe: 'genre', tri: 'salle', genre: new Set(), joueurs: new Set(), mode: new Set(), cmd: new Set(), q: '' };
+
+  function store_get(key) { try { return localStorage.getItem(key); } catch (error) { return null; } }
+  function store_set(key, value) { try { localStorage.setItem(key, value); } catch (error) { /* private mode */ } }
+  const known = (list, id) => list.some((item) => item.id === id);
+  const only_known = (list, text) => new Set((text || '').split(',').filter((id) => known(list, id)));
+
+  function read_hash() {
+    const params = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const groupe = params.get('groupe') || store_get(PREFS.groupe);
+    const tri = params.get('tri') || store_get(PREFS.tri);
+    state.groupe = known(GROUPES, groupe) ? groupe : 'genre';
+    state.tri = known(TRIS, tri) ? tri : 'salle';
+    state.genre = only_known(GENRES, params.get('genre'));
+    state.joueurs = only_known(JOUEURS, params.get('joueurs'));
+    state.mode = only_known(MODES, params.get('mode'));
+    state.cmd = only_known(COMMANDES, params.get('cmd'));
+    state.q = params.get('q') || '';
+  }
+
+  function write_hash() {
+    const params = new URLSearchParams();
+    if (state.groupe !== 'genre') params.set('groupe', state.groupe);
+    if (state.tri !== 'salle') params.set('tri', state.tri);
+    ['genre', 'joueurs', 'mode', 'cmd'].forEach((key) => { if (state[key].size) params.set(key, [...state[key]].join(',')); });
+    if (state.q) params.set('q', state.q);
+    const text = params.toString();
+    history.replaceState(null, '', location.pathname + location.search + (text ? '#' + text : ''));
+  }
+
+  // ---- Sélection, tri, groupes ----
+  function matches(g) {
+    if (state.genre.size && !(state.genre.has(g.genre) || (g.aussi || []).some((id) => state.genre.has(id)))) return false;
+    if (state.joueurs.size && !JOUEURS.some((d) => state.joueurs.has(d.id) && d.test(g))) return false;
+    if (state.mode.size && !MODES.some((d) => state.mode.has(d.id) && d.test(g))) return false;
+    if (state.cmd.size && !COMMANDES.every((d) => !state.cmd.has(d.id) || d.test(g))) return false;
+    if (state.q) {
+      const hay = plain([g.titre, g.simili, g.texte].join(' '));
+      if (!plain(state.q).split(/\s+/).filter(Boolean).every((word) => hay.includes(word))) return false;
+    }
+    return true;
+  }
+
+  function groups_of(list) {
+    const groupe = GROUPES.find((item) => item.id === state.groupe);
+    if (!groupe.defs) return [{ titre: 'Tous les jeux', cache: true, jeux: list }];
+    return groupe.defs.map((def) => ({ titre: def.titre, jeux: list.filter((g) => def.test(g)) })).filter((item) => item.jeux.length);
+  }
+
+  // ---- Fabrication des cartes ----
+  function el(tag, attrs, text) {
+    const node = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach((name) => node.setAttribute(name, attrs[name]));
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function players_label(g) {
+    const [mini, maxi] = g.joueurs;
+    if (maxi <= 1) return '1 joueur';
+    return mini === 1 && maxi === 2 ? '1 ou 2 joueurs' : mini + ' à ' + maxi + ' joueurs';
+  }
+
+  function tags_of(g) {
+    const tags = [players_label(g)];
+    if (g.ligne) tags.push('En ligne');
+    if (g.manette) tags.push('Manette');
+    if (g.clavier) tags.push('Clavier');
+    if (g.tactile) tags.push('Tactile');
+    return tags.concat(g.extras || []);
+  }
+
+  function build_card(g) {
+    const li = el('li');
+    li.style.setProperty('--accent', g.couleur);
+    const card = el('a', { class: 'card', href: g.url });
+    const art = el('div', { class: 'art', 'aria-hidden': 'true' });
+    art.appendChild(el('img', { src: 'img/' + g.dossier + '/vignette.jpg', width: '640', height: '360', alt: '', loading: 'lazy' }));
+    const body = el('div', { class: 'body' });
+    body.appendChild(el('h3', null, g.titre));
+    body.appendChild(el('p', { class: 'genre' }, g.simili));
+    body.appendChild(el('p', { class: 'text' }, g.texte));
+    const tags = el('div', { class: 'tags' });
+    tags_of(g).forEach((tag) => tags.appendChild(el('span', null, tag)));
+    body.appendChild(tags);
+    body.appendChild(el('div', { class: 'play' }, 'Jouer'));
+    card.appendChild(art);
+    card.appendChild(body);
+    li.appendChild(card);
+    li.appendChild(el('button', {
+      type: 'button', class: 'show', 'data-game': g.dossier, 'aria-haspopup': 'dialog', 'aria-label': 'Présentation de ' + g.titre
+    }, 'Présentation'));
+    const local = el('a', { class: 'local', 'data-folder': g.dossier });
+    if (location.protocol === 'file:') local.href = '../' + g.dossier + '/index.html';
+    else local.hidden = true;
+    local.textContent = 'Copie locale';
+    li.appendChild(local);
+    return li;
+  }
+
+  const container = document.getElementById('groupes');
+  const compte = document.getElementById('compte');
+  const raz = document.getElementById('raz');
+  const actifs = document.getElementById('actifs');
+
+  const all_cards = () => Array.from(container.querySelectorAll('.card'));
+
+  function render() {
+    const list = JEUX.map((g, rang) => ({ g, rang })).filter((item) => matches(item.g));
+    const tri = TRIS.find((item) => item.id === state.tri);
+    list.sort(tri.cmp);
+    const sorted = list.map((item) => item.g);
+
+    container.textContent = '';
+    if (!sorted.length) {
+      const empty = el('div', { class: 'vide' });
+      empty.appendChild(el('p', null, 'Aucun jeu ne correspond à ce choix.'));
+      const reset = el('button', { type: 'button', class: 'puce' }, 'Tout afficher');
+      reset.addEventListener('click', clear_filters);
+      empty.appendChild(reset);
+      container.appendChild(empty);
+    }
+    groups_of(sorted).forEach((groupe, index) => {
+      const section = el('section', { 'aria-labelledby': 'g' + index, class: 'groupe' });
+      const tete = el('div', { class: groupe.cache ? 'cache' : 'groupe-tete' });
+      const titre = el('h2', { id: 'g' + index }, groupe.titre);
+      if (!groupe.cache) titre.appendChild(el('span', { class: 'nb' }, ' (' + groupe.jeux.length + ')'));
+      tete.appendChild(titre);
+      section.appendChild(tete);
+      const ul = el('ul');
+      groupe.jeux.forEach((g) => ul.appendChild(build_card(g)));
+      section.appendChild(ul);
+      container.appendChild(section);
+    });
+
+    const n = sorted.length;
+    compte.textContent = n === JEUX.length ? n + ' jeux' : n + ' jeu' + (n > 1 ? 'x' : '') + ' sur ' + JEUX.length;
+    const nb_filtres = state.genre.size + state.joueurs.size + state.mode.size + state.cmd.size + (state.q ? 1 : 0);
+    actifs.textContent = nb_filtres ? String(nb_filtres) : '';
+    raz.hidden = !nb_filtres;
+    if (raz.hidden && document.activeElement === raz) panneau.focus({ preventScroll: true });
+    document.getElementById('compte-tri').textContent = compte.textContent;
+    document.getElementById('tri-ok').textContent = n ? 'Voir ' + (n === JEUX.length ? 'les ' + n + ' jeux' : (n === 1 ? 'le jeu' : 'les ' + n + ' jeux')) : 'Fermer';
+    sync_chips();
+    attach_card_events();
+    setup_slides();
+  }
+
+  // ---- Puces ----
+  const BOXES = {
+    groupe: { box: 'p-groupe', list: GROUPES, single: true },
+    tri: { box: 'p-tri', list: TRIS, single: true },
+    genre: { box: 'p-genre', list: GENRES },
+    joueurs: { box: 'p-joueurs', list: JOUEURS },
+    mode: { box: 'p-mode', list: MODES },
+    cmd: { box: 'p-cmd', list: COMMANDES }
+  };
+
+  function build_chips() {
+    Object.keys(BOXES).forEach((key) => {
+      const def = BOXES[key];
+      const box = document.getElementById(def.box);
+      def.list.forEach((item) => {
+        const chip = el('button', { type: 'button', class: 'puce', 'data-key': key, 'data-id': item.id, 'aria-pressed': 'false' }, item.court);
+        chip.addEventListener('click', () => {
+          if (def.single) {
+            state[key] = item.id;
+            store_set(key === 'groupe' ? PREFS.groupe : PREFS.tri, item.id);
+          } else if (state[key].has(item.id)) state[key].delete(item.id);
+          else state[key].add(item.id);
+          changed();
+        });
+        box.appendChild(chip);
+      });
+    });
+  }
+
+  function sync_chips() {
+    document.querySelectorAll('.puces .puce').forEach((chip) => {
+      const key = chip.dataset.key;
+      const on = BOXES[key].single ? state[key] === chip.dataset.id : state[key].has(chip.dataset.id);
+      chip.setAttribute('aria-pressed', String(on));
+    });
+    if (document.getElementById('q').value !== state.q) document.getElementById('q').value = state.q;
+  }
+
+  function changed() { write_hash(); render(); }
+
+  function clear_filters() {
+    // « Tout afficher » disparaît une fois cliqué : le focus passe d'abord au bouton Trier et filtrer, pour ne pas se perdre.
+    if (document.activeElement === raz) panneau.focus({ preventScroll: true });
+    state.genre.clear(); state.joueurs.clear(); state.mode.clear(); state.cmd.clear(); state.q = '';
+    changed();
+  }
+  raz.addEventListener('click', clear_filters);
+
+  const search = document.getElementById('q');
+  search.addEventListener('input', () => { state.q = search.value.trim(); changed(); });
+  search.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') { search.value = ''; state.q = ''; changed(); search.blur(); }
+    if (event.key === 'Enter') { search.blur(); const first = all_cards()[0]; if (first) first.focus(); }
+  });
+
+  // ---- Panneau : ouvert par défaut sur grand écran, fermé sur téléphone ----
+  const panneau = document.getElementById('panneau');
+  const tri_dialog = document.getElementById('tri');
+  panneau.addEventListener('click', () => tri_dialog.showModal());
+  document.getElementById('tri-ok').addEventListener('click', () => tri_dialog.close());
+  document.getElementById('raz-tri').addEventListener('click', () => clear_filters());
+  tri_dialog.addEventListener('click', (event) => { if (event.target === tri_dialog) tri_dialog.close(); });
+  tri_dialog.addEventListener('close', () => panneau.focus({ preventScroll: true }));
+
+  // ---- Affichage complet ou compact ----
+  const mode = document.getElementById('mode');
+  function set_mode(compact) {
+    document.body.classList.toggle('compact', compact);
+    mode.setAttribute('aria-pressed', String(compact));
+    mode.textContent = compact ? 'Affichage : compact' : 'Affichage : complet';
+  }
+  set_mode(store_get(PREFS.mode) === 'compact');
+  mode.addEventListener('click', () => {
+    const compact = !document.body.classList.contains('compact');
+    set_mode(compact);
+    store_set(PREFS.mode, compact ? 'compact' : 'complet');
+  });
+
+  // ---- Touch screens: a long press on a card shows its description (the equivalent of the hover), without opening the game ----
   let press_timer = null;
   let block_click = false;
-  function clear_peek() { cards.forEach((card) => card.classList.remove('peek')); }
-  cards.forEach((card) => {
-    card.addEventListener('touchstart', () => {
-      block_click = false;
-      clear_peek();
-      clearTimeout(press_timer);
-      press_timer = setTimeout(() => {
-        card.classList.add('peek');
-        block_click = true;
-        if (navigator.vibrate) navigator.vibrate(15);
-      }, 380);
-    }, { passive: true });
-    ['touchmove', 'touchend', 'touchcancel'].forEach((name) => {
-      card.addEventListener(name, () => clearTimeout(press_timer), { passive: true });
+  function clear_peek() { all_cards().forEach((card) => card.classList.remove('peek')); }
+  function attach_card_events() {
+    all_cards().forEach((card) => {
+      card.addEventListener('touchstart', () => {
+        block_click = false;
+        clear_peek();
+        clearTimeout(press_timer);
+        press_timer = setTimeout(() => {
+          card.classList.add('peek');
+          block_click = true;
+          if (navigator.vibrate) navigator.vibrate(15);
+        }, 380);
+      }, { passive: true });
+      ['touchmove', 'touchend', 'touchcancel'].forEach((name) => {
+        card.addEventListener(name, () => clearTimeout(press_timer), { passive: true });
+      });
+      card.addEventListener('contextmenu', (event) => { if (block_click) event.preventDefault(); });
+      card.addEventListener('click', (event) => {
+        if (block_click) { event.preventDefault(); block_click = false; }
+      });
     });
-    card.addEventListener('contextmenu', (event) => { if (block_click) event.preventDefault(); });
-    card.addEventListener('click', (event) => {
-      if (block_click) { event.preventDefault(); block_click = false; }
-    });
-  });
+    container.querySelectorAll('.show').forEach((button) => button.addEventListener('click', () => open_viewer(button)));
+  }
   document.addEventListener('touchstart', (event) => {
     if (!event.target.closest('.card')) clear_peek();
   }, { passive: true });
 
-  // Opened from disk: offer the sibling folders as offline copies.
-  if (location.protocol === 'file:') {
-    document.querySelectorAll('.local').forEach((link) => {
-      link.href = '../' + link.dataset.folder + '/index.html';
-      link.hidden = false;
-    });
-  }
-
-  // Presentation viewer. Captions come from img/photos.js, one entry per picture.
+  // ---- Presentation viewer. Captions come from img/photos.js, one entry per picture ----
   const viewer = document.getElementById('viewer');
   const photo = document.getElementById('photo');
-  const photos = window.PHOTOS || {};
   let shown = null;
   let position = 0;
   let opener = null;
@@ -498,13 +751,10 @@
     document.getElementById('next').focus();
   }
 
-  document.querySelectorAll('.show').forEach((button) => {
-    button.addEventListener('click', () => open_viewer(button));
-  });
   document.getElementById('prev').addEventListener('click', () => show_photo(-1));
   document.getElementById('next').addEventListener('click', () => show_photo(1));
   document.getElementById('close').addEventListener('click', () => viewer.close());
-  viewer.addEventListener('close', () => { if (opener) opener.focus(); });
+  viewer.addEventListener('close', () => { if (opener && opener.isConnected) opener.focus(); });
   viewer.addEventListener('click', (event) => { if (event.target === viewer) viewer.close(); });
   let swipe_from = null;
   photo.addEventListener('pointerdown', (event) => { swipe_from = event.clientX; });
@@ -515,28 +765,17 @@
     if (Math.abs(distance) > 40) show_photo(distance < 0 ? 1 : -1);
   });
 
-  // Slideshow on the cards: one card changes at a time, through all its pictures.
-  const slides = Array.from(document.querySelectorAll('.show')).map((button) => ({
-    folder: button.dataset.game,
-    frame: button.parentElement.querySelector('.art'),
-    count: (photos[button.dataset.game] || []).length,
-    at: 0,
-    visible: true
-  })).filter((slide) => slide.count > 1);
-
-  if ('IntersectionObserver' in window) {
-    const watcher = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      const slide = slides.find((s) => s.frame === entry.target);
-      if (slide) slide.visible = entry.isIntersecting;
-    }));
-    slides.forEach((slide) => watcher.observe(slide.frame));
-  }
+  // ---- Slideshow on the cards: one card changes at a time, through all its pictures ----
+  let slides = [];
+  let watcher = null;
+  let slide_timer = null;
 
   function advance(slide) {
     const next = (slide.at + 1) % slide.count;
     const picture = new Image();
     picture.alt = '';
     picture.onload = () => {
+      if (!slide.frame.isConnected) return;
       slide.at = next;
       slide.frame.appendChild(picture);
       picture.getBoundingClientRect();  // start the fade from transparent
@@ -550,43 +789,48 @@
     picture.src = 'img/' + slide.folder + '/v' + (next + 1) + '.jpg';
   }
 
-  if (slides.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let turn = 0;
-    setInterval(() => {
-      const slide = slides[turn % slides.length];
-      turn += 1;
-      if (!document.hidden && !viewer.open && slide.visible) advance(slide);
-    }, Math.round(2000 / slides.length));  // each card changes every 2 s, staggered
+  function setup_slides() {
+    if (slide_timer) clearInterval(slide_timer);
+    if (watcher) watcher.disconnect();
+    slides = Array.from(container.querySelectorAll('.show')).map((button) => ({
+      folder: button.dataset.game,
+      frame: button.parentElement.querySelector('.art'),
+      count: (photos[button.dataset.game] || []).length,
+      at: 0,
+      visible: true
+    })).filter((slide) => slide.count > 1);
+    if ('IntersectionObserver' in window) {
+      watcher = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        const slide = slides.find((s) => s.frame === entry.target);
+        if (slide) slide.visible = entry.isIntersecting;
+      }));
+      slides.forEach((slide) => watcher.observe(slide.frame));
+    }
+    if (slides.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let turn = 0;
+      slide_timer = setInterval(() => {
+        const slide = slides[turn % slides.length];
+        turn += 1;
+        if (!document.hidden && !viewer.open && slide.visible) advance(slide);
+      }, Math.round(2000 / slides.length));  // each card changes every 2 s, staggered
+    }
   }
 
-  // Display setting: full cards (default) or compact row. Remembered in this browser.
-  const mode = document.getElementById('mode');
-  const MODE_KEY = 'salle_affichage';
-
-  function set_mode(compact) {
-    document.body.classList.toggle('compact', compact);
-    mode.setAttribute('aria-pressed', String(compact));
-    mode.textContent = compact ? 'Affichage : compact' : 'Affichage : complet';
-  }
-
-  try { set_mode(localStorage.getItem(MODE_KEY) === 'compact'); } catch (error) { set_mode(false); }
-  mode.addEventListener('click', () => {
-    const compact = !document.body.classList.contains('compact');
-    set_mode(compact);
-    try { localStorage.setItem(MODE_KEY, compact ? 'compact' : 'complet'); } catch (error) { /* private mode */ }
-  });
-
+  // ---- Navigation au clavier et à la manette ----
   function move(step) {
+    const cards = all_cards();
+    if (!cards.length) return false;
     const index = cards.indexOf(document.activeElement);
     const next = index < 0 ? 0 : (index + step + cards.length) % cards.length;
     cards[next].focus();
     return true;
   }
 
-  // Up and down: the card of the nearest row above or below whose centre is closest (works across the two blocks).
+  // Up and down: the card of the nearest row above or below whose centre is closest (works across the groups).
   function move_vertical(direction) {
+    const cards = all_cards();
     const index = cards.indexOf(document.activeElement);
-    if (index < 0) { cards[0].focus(); return true; }
+    if (index < 0) { if (cards[0]) cards[0].focus(); return !!cards[0]; }
     const here = cards[index].getBoundingClientRect();
     const boxes = cards.map((card) => ({ card, box: card.getBoundingClientRect() }));
     const rows = boxes.filter((item) => (direction > 0 ? item.box.top > here.top + 10 : item.box.top < here.top - 10));
@@ -609,6 +853,18 @@
     ArrowDown: () => move_vertical(1)
   };
 
+  function cycle(list, current, step) {
+    return list[(list.findIndex((item) => item.id === current) + step + list.length) % list.length].id;
+  }
+  function cycle_group(step) {
+    state.groupe = cycle(GROUPES, state.groupe, step);
+    store_set(PREFS.groupe, state.groupe);
+    changed();
+  }
+
+  const in_bar = (node) => !!(node && node.closest && node.closest('#barre'));
+  const typing = (node) => !!(node && node.matches && node.matches('input, textarea, select'));
+
   window.addEventListener('keydown', (event) => {
     if (viewer.open) {
       if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -617,14 +873,29 @@
       }
       return;
     }
+    if (tri_dialog.open) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || typing(event.target)) return;
+    if (event.key === '/') { event.preventDefault(); search.focus(); return; }
+    if (event.key === 'g' || event.key === 'G') { cycle_group(event.shiftKey ? -1 : 1); return; }
+    if (in_bar(event.target)) return;
     const action = KEY_ACTIONS[event.key];
-    if (!action || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (!action) return;
     // Up or down with no card further on: the page keeps its scrolling role.
     if (action()) event.preventDefault();
   });
 
-  // Buttons already held when the page appears are ignored.
+  // Manette. Buttons already held when the page appears are ignored.
   let previous = null;
+
+  // Dans la barre : la croix passe d'une puce à la suivante, A l'active, B ou Select referme.
+  function bar_focusables(scope) {
+    return Array.from(document.querySelectorAll(scope + ' button:not([hidden]), ' + scope + ' input')).filter((node) => node.offsetParent !== null);
+  }
+  function bar_move(step, scope) {
+    const items = bar_focusables(scope);
+    const index = items.indexOf(document.activeElement);
+    if (items.length) items[(index + step + items.length) % items.length].focus();
+  }
 
   function poll() {
     requestAnimationFrame(poll);
@@ -636,7 +907,7 @@
     }
     const button = (i) => pads.some((pad) => pad.buttons[i] && pad.buttons[i].pressed);
     const axis = (i, sign) => pads.some((pad) => pad.axes[i] * sign > 0.6);
-    const state = {
+    const state_pad = {
       ArrowLeft: button(14) || axis(0, -1),
       ArrowRight: button(15) || axis(0, 1),
       ArrowUp: button(12) || axis(1, -1),
@@ -644,36 +915,69 @@
       ok: button(0),
       back: button(1),
       info: button(3),
-      mode: button(2)
+      mode: button(2),
+      prev_group: button(4),
+      next_group: button(5),
+      select: button(8)
     };
-    const pressed = (key) => previous && state[key] && !previous[key];
+    const pressed = (key) => previous && state_pad[key] && !previous[key];
     if (viewer.open) {
       if (pressed('ArrowLeft')) show_photo(-1);
       if (pressed('ArrowRight')) show_photo(1);
       if (pressed('ok')) document.getElementById('play').click();
       else if (pressed('back') || pressed('info')) viewer.close();
+    } else if (tri_dialog.open) {
+      // Fenêtre Trier et filtrer : la croix passe d'une puce à la suivante, A l'active, B ou Select la referme.
+      if (pressed('ArrowLeft') || pressed('ArrowUp')) bar_move(-1, '#tri');
+      if (pressed('ArrowRight') || pressed('ArrowDown')) bar_move(1, '#tri');
+      if (pressed('ok') && tri_dialog.contains(document.activeElement)) document.activeElement.click();
+      if (pressed('prev_group')) cycle_group(-1);
+      if (pressed('next_group')) cycle_group(1);
+      if (pressed('back') || pressed('select')) tri_dialog.close();
     } else if (previous) {
       if (pressed('mode')) mode.click();
-      // From a presentation button, the cross still moves between cards.
-      if (document.activeElement && document.activeElement.classList.contains('show')) {
-        if (pressed('ok')) { open_viewer(document.activeElement); previous = state; return; }
-        if (Object.keys(KEY_ACTIONS).some(pressed)) document.activeElement.parentElement.querySelector('.card').focus();
+      if (pressed('prev_group')) cycle_group(-1);
+      if (pressed('next_group')) cycle_group(1);
+      if (pressed('select')) {
+        // Select : ouvre la fenêtre Trier et filtrer, sur sa première puce.
+        tri_dialog.showModal();
+        previous = state_pad;
+        return;
       }
-      if (pressed('info') && cards.includes(document.activeElement)) {
-        open_viewer(document.activeElement.parentElement.querySelector('.show'));
-      }
-      Object.keys(KEY_ACTIONS).forEach((key) => {
-        if (state[key] && !previous[key]) KEY_ACTIONS[key]();
-      });
-      if (state.ok && !previous.ok && cards.includes(document.activeElement)) {
-        document.activeElement.click();
+      if (in_bar(document.activeElement)) {
+        if (pressed('ArrowLeft') || pressed('ArrowUp')) bar_move(-1, '#barre');
+        if (pressed('ArrowRight') || pressed('ArrowDown')) bar_move(1, '#barre');
+        if (pressed('ok')) document.activeElement.click();
+        if (pressed('back')) { const first = all_cards()[0]; if (first) first.focus(); }
+      } else {
+        // From a presentation button, the cross still moves between cards.
+        if (document.activeElement && document.activeElement.classList.contains('show')) {
+          if (pressed('ok')) { open_viewer(document.activeElement); previous = state_pad; return; }
+          if (Object.keys(KEY_ACTIONS).some(pressed)) document.activeElement.parentElement.querySelector('.card').focus();
+        }
+        const cards = all_cards();
+        if (pressed('info') && cards.includes(document.activeElement)) {
+          open_viewer(document.activeElement.parentElement.querySelector('.show'));
+        }
+        Object.keys(KEY_ACTIONS).forEach((key) => {
+          if (state_pad[key] && !previous[key]) KEY_ACTIONS[key]();
+        });
+        if (state_pad.ok && !previous.ok && cards.includes(document.activeElement)) {
+          document.activeElement.click();
+        }
       }
     }
-    previous = state;
+    previous = state_pad;
   }
 
   window.addEventListener('pageshow', () => { previous = null; });
-  cards[0].focus({ preventScroll: true });
+  window.addEventListener('hashchange', () => { read_hash(); render(); });
+
+  build_chips();
+  read_hash();
+  render();
+  const first_card = all_cards()[0];
+  if (first_card) first_card.focus({ preventScroll: true });
   requestAnimationFrame(poll);
 })();
 </script>
