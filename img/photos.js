@@ -141,5 +141,38 @@ window.PHOTOS = {
     "Le plateau : dés, Gils et Étoiles de Cristal",
     "Chez le marchand Mog : vendez vos reliques",
     "La fin : l'abbé Benoît vous attend à la Citadelle"
+  ],
+  "porta-fracta-manipulus": [
+    "Écran titre : Porta Fracta, Manipulus Fortis",
+    "Le camp : cinq missions, du faubourg à la Citadelle",
+    "La rue des Tanneurs : le manipule avance sous les balcons",
+    "Palais des consuls : la porte cède, les gardes sont étourdis",
+    "L'entrepôt du port : étages, escaliers et caisses à franchir",
+    "Face au capitaine Ferreus dans la cour du fort",
+    "À deux sur le même écran dans la Citadelle des Heures",
+    "Six uniformes d'autrefois : zouave, chasseur alpin, garde suisse",
+    "Victoire : étoiles, deniers et expérience du manipule"
+  ],
+  "ludi-bestiarum-spectaculum": [
+    "Écran titre : Ludi Bestiarum, l'émission où les bêtes s'expliquent",
+    "La distribution : de un à quatre joueurs, IA à trois niveaux",
+    "Émission d'ouverture : la troupe affronte les premiers rivaux",
+    "L'émission du cirque : lionnes, vautours et chars sur la piste",
+    "Face au Minotaure Imperialis, maître de la grande loge",
+    "L'épreuve finale : le dernier spectacle sous les projecteurs",
+    "Les coulisses : boutique de deniers entre deux émissions",
+    "L'arbre de compétences : niveaux, souffle et coups spéciaux",
+    "Arène par équipes : deux troupes, un seul public"
+  ],
+  "vivarium-sanctum": [
+    "Vivarium Sanctum : Silva Mirabilis, l'écran-titre",
+    "Lucus Viridis : le Bois Vert, ses coffres et ses sanctuaires",
+    "Combat sauvage : trois compagnons contre trois bêtes",
+    "Specus Profundus : la nage ouvre la caverne",
+    "Palus Sepulta : le grappin, d'anneau en anneau",
+    "Claustrum Ruinae : l'éclat de lumière dissipe l'ombre",
+    "La fiche d'un monstre : statistiques et techniques",
+    "L'arbre de techniques : trois branches par monstre",
+    "Face au gardien du sommet : le combat de gardien"
   ]
 };
