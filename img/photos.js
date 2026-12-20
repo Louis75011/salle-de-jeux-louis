@@ -131,6 +131,17 @@ window.PHOTOS = {
     "Bibracte-des-Brumes : huttes de chaume sous la palissade",
     "Le menu Pause commun de la salle de jeux"
   ],
+  "veilleurs-ambre": [
+    "Écran titre : Ambrelune au crépuscule, avec le bouton Salle de jeux",
+    "Le réveil d'Orso, ancien allumeur de réverbères : l'introduction",
+    "Le port d'Ambrelune : Orso, la renarde Brindille et le passeur Gaspard",
+    "Gaspard, le passeur, en sait plus qu'il n'en dit",
+    "L'anneau d'alchimie : sel, cendre, mousse et ambre, le temps ralentit",
+    "Une lanterne d'ambre rallumée avec une résine de lumière",
+    "Le marais de sel, dans la Brume",
+    "Un Brumeron frappé à la perche, Brindille à ses côtés",
+    "Dialogues en français et en espagnol : on change de langue avec L"
+  ],
   "chocobo-odyssey": [
     "L'archipel de Coerthas : six lieux et des trésors à picorer",
     "À l'étable : plumages, chariots et légumes",
