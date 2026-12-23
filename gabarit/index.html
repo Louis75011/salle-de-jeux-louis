@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>__TITRE__</title>
+  <meta name="description" content="__SIMILI__" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="La salle de jeux" />
+  <meta property="og:locale" content="fr_FR" />
+  <meta property="og:title" content="__TITRE__" />
+  <meta property="og:description" content="__SIMILI__" />
+  <meta property="og:url" content="https://__DEPOT__.vercel.app/" />
+  <meta property="og:image" content="https://__DEPOT__.vercel.app/img/partage.jpg?v=1" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://__DEPOT__.vercel.app/img/partage.jpg?v=1" />
+  <meta name="theme-color" content="#0b1024" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <canvas id="jeu" width="960" height="540"></canvas>
+  <section id="titre">
+    <h1>__TITRE__</h1>
+    <p>__SIMILI__</p>
+    <button id="jouer" type="button">Jouer</button>
+    <button id="salle" type="button">Salle de jeux</button>
+  </section>
+  <div id="version"></div>
+  <script src="js/intro.js"></script>
+  <script src="js/socle.js"></script>
+  <script src="js/tactile.js"></script>
+  <script src="js/donnees.js"></script>
+  <script src="js/jeu.js"></script>
+  <script src="js/extras.js"></script>
+</body>
+</html>

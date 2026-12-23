@@ -1,0 +1,11 @@
+{
+  "depot": "__DEPOT__",
+  "titre": "__TITRE__",
+  "simili": "__SIMILI__",
+  "url": "https://__DEPOT__.vercel.app",
+  "version": "0.1.0",
+  "versionDans": ["js/extras.js", "sw.js"],
+  "communs": ["js/socle.js", "js/intro.js", "js/tactile.js"],
+  "compilation": false,
+  "devise": "Ad astra per aspera"
+}

@@ -2,18 +2,9 @@
 
 **[Entrer dans la salle](https://salle-de-jeux-louis.vercel.app)**
 
-Page d'accueil qui ouvre les jeux (sans compte à tenir : l'en-tête ne cite aucun nombre). Deux blocs titrés : « Action et plateformes, souvent à deux » (Bataille des Champions, Frater Fortis, Cursus Honorum, Turris Invicta, Gladius Arcis) puis « Rôle, cartes et stratégie, souvent en solo » (Trias Balambiana, ABYSS BALL, Castrum Aquilae, Insula Chartarum, Arx Vigilia, Secret of Latinus, Chocobo Odyssey). Cartes de même taille, rangées centrées : affichage complet 3+2 puis 3+1, compact 4+1 puis 4 (cinq par rangée dès 1600 px). Les images de chaque carte défilent en fondu, une carte après l'autre, chacune changeant toutes les deux secondes, au choix par le bouton « Affichage » en haut de page ; le réglage est gardé dans le navigateur. À la manette ou au clavier, gauche et droite suivent l'ordre de lecture, haut et bas vont à la carte la plus proche de la rangée voisine, d'un bloc à l'autre.
+Page d'accueil qui ouvre les jeux, à trier et à filtrer par genre, nombre de joueurs et commandes. La liste vit dans `index.html` (`window.JEUX`) ; les versions et l'état de chaque jeu sont dans [ETAT.md](ETAT.md).
 
-| Jeu | Façon | Jouer | Code |
-|---|---|---|---|
-| Bataille des Champions | mode Bataille de Super Mario (Super Nintendo) | [jouer](https://bataille-champions.vercel.app) | [dépôt](https://github.com/Louis75011/bataille-champions) |
-| Trias Balambiana | Triple Triad (Final Fantasy VIII) | [jouer](https://trias-balambiana.vercel.app) | [dépôt](https://github.com/Louis75011/trias-balambiana) |
-| Insula Chartarum | Pokémon Trading Card Game | [jouer](https://insula-chartarum-bestiarium.vercel.app) | [dépôt](https://github.com/Louis75011/insula-chartarum-bestiarium) |
-| ABYSS BALL : Mare Nostrum | Blitzball et Captain Tsubasa V | [jouer](https://abyss-ball-mare-nostrum.vercel.app) | [dépôt](https://github.com/Louis75011/abyss-ball-mare-nostrum) |
-| Frater Fortis : Legio Invicta | Broforce | [jouer](https://frater-fortis-legio-invicta.vercel.app) | [dépôt](https://github.com/Louis75011/frater-fortis-legio-invicta) |
-| Cursus Honorum : Ludus Insidiarum | Ultimate Chicken Horse | [jouer](https://cursus-honorum-ludus-insidiarum.vercel.app) | [dépôt](https://github.com/Louis75011/cursus-honorum-ludus-insidiarum) |
-| Turris Invicta : Les Archers du Rempart | TowerFall Ascension | [jouer](https://turris-invicta.vercel.app) | [dépôt](https://github.com/Louis75011/turris-invicta) |
-| Castrum Aquilae : Le Siège du Mont | Fort Condor (Final Fantasy VII) | [jouer](https://castrum-aquilae-obsidio-montis.vercel.app) | [dépôt](https://github.com/Louis75011/castrum-aquilae-obsidio-montis) |
+Pour ajouter ou modifier un jeu, ou changer une chose dans tous : [GUIDE.md](GUIDE.md).
 
 ## Utiliser
 
@@ -45,7 +36,7 @@ python3 -m http.server 8080
 
 ## Ajouter un jeu
 
-Copier un bloc `<li>` de `index.html`, puis changer l'adresse, le texte, `data-folder` et `data-game`. Ajouter les photos, leurs légendes et le bandeau de partage.
+Voir [GUIDE.md](GUIDE.md), section 4.
 
 ## Licence
 
