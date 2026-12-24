@@ -8,7 +8,10 @@ window.PHOTOS = {
     "Station Orbitale : sauts flottants en apesanteur",
     "Capture du drapeau : J1 file avec le drapeau rubis",
     "Défense de zone : un coup sous la brique étourdit",
-    "Modes en équipe : 1 contre 1 ou 2 contre 2"
+    "Modes en équipe : 1 contre 1 ou 2 contre 2",
+    "Aventure « La Reconquête » : Barbolon, le premier des trois boss",
+    "Le dernier boss de la Reconquête",
+    "Tournoi des Champions : le tableau avant de défier le Champion"
   ],
   "trias-balambiana": [
     "Duel contre Domina Cor : Identique puis Combo !",
@@ -52,7 +55,10 @@ window.PHOTOS = {
     "Codex Militaris : les héros et leurs techniques",
     "Défense de zone à 2 contre 2 : la zone est disputée",
     "Capture du drapeau sur le Pons : les deux drapeaux filent",
-    "Fornax : Luigus ramène le drapeau, Super Marius couvre"
+    "Fornax : Luigus ramène le drapeau, Super Marius couvre",
+    "Niveau VII, les Alpes : face au géant des neiges",
+    "Niveau VIII : la ville assiégée",
+    "Niveau IX, les catacombes : le dragon souterrain"
   ],
   "cursus-honorum-ludus-insidiarum": [
     "Écran titre : Cursus Honorum, jusqu'à quatre joueurs",
@@ -63,7 +69,10 @@ window.PHOTOS = {
     "Bilan de manche : drapeau, pièges et points",
     "Le vestiaire : personnage, tunique, cape et couvre-chef",
     "Le Cursus Honorum : six drapeaux étagés, le dernier niveau",
-    "Réglages de la partie : joueurs, manettes, IA et équipes"
+    "Réglages de la partie : joueurs, manettes, IA et équipes",
+    "Les Catacombes : pointes et pièges sous la voûte",
+    "Le Vésuve : la lave sous les ponts",
+    "L’arbre des honneurs et ses nouveaux portails"
   ],
   "turris-invicta": [
     "Écran titre : Les Archers du Rempart, simili de TowerFall Ascension",
@@ -74,7 +83,10 @@ window.PHOTOS = {
     "Étage 8 : flèches spéciales et ennemis en nombre",
     "Duel en faible gravité : l'une des six variantes",
     "L'armurerie : héros, tenues et améliorations contre des écus",
-    "Étage 10 en coopération : le dernier assaut"
+    "Étage 10 en coopération : le dernier assaut",
+    "Second monde : les Marches, à deux joueurs",
+    "Second monde : chevaliers et pièces mobiles",
+    "La Tarasque garde le dernier rempart"
   ],
   "gladius-arcis": [
     "L'Usurpateur, dernier gardien : à deux contre le boss de la Citadelle",
@@ -85,7 +97,9 @@ window.PHOTOS = {
     "Escalier du Beffroi : échelles, plateformes et coffres",
     "Étape 5 : choisir entre la Chapelle Haute et la Citerne Profonde",
     "Lice d'Honneur : duel à deux en trois manches",
-    "Porte de la Citadelle : un Custos et un Sagittarius côte à côte"
+    "Porte de la Citadelle : un Custos et un Sagittarius côte à côte",
+    "Acte II, la Nef Noire : le Roi des Écumeurs",
+    "Acte II, la tour du dernier boss : l’Hérésiarque"
   ],
   "castrum-aquilae-obsidio-montis": [
     "Écran titre : Castrum Aquilae, simili du Fort Condor de Final Fantasy VII",
@@ -118,7 +132,9 @@ window.PHOTOS = {
     "Briefing : huit équipements, trois par agent, selon les crédits gagnés",
     "Synthèse : l'indice de justesse sur quatre axes et sa justification",
     "Le graphique de confiance au fil des missions",
-    "Le menu Pause commun de la salle de jeux"
+    "Le menu Pause commun de la salle de jeux",
+    "La Barrière d’octroi : une des cinq nouvelles missions",
+    "L’Hôtel de Ville : la dernière intervention"
   ],
   "secret-of-latinus": [
     "Écran titre : nouvelle partie, continuer, options, commandes et crédits",
@@ -129,7 +145,10 @@ window.PHOTOS = {
     "Gobannos, le forgeron, et son enclume chaude",
     "Le menu en anneau : armes, alchimie, objets et comportement d'Argos",
     "Bibracte-des-Brumes : huttes de chaume sous la palissade",
-    "Le menu Pause commun de la salle de jeux"
+    "Le menu Pause commun de la salle de jeux",
+    "Acte II : le Colosse de Mercure",
+    "Acte III : l’Héliotrope et ses rayons",
+    "Acte IV : l’Archonte de la Sphère"
   ],
   "veilleurs-ambre": [
     "Écran titre : Ambrelune au crépuscule, avec le bouton Salle de jeux",
@@ -140,7 +159,9 @@ window.PHOTOS = {
     "Une lanterne d'ambre rallumée avec une résine de lumière",
     "Le marais de sel, dans la Brume",
     "Un Brumeron frappé à la perche, Brindille à ses côtés",
-    "Dialogues en français et en espagnol : on change de langue avec L"
+    "Dialogues en français et en espagnol : on change de langue avec L",
+    "Le Phare Nord, troisième zone",
+    "Le Souffleur, gardien du Phare Nord"
   ],
   "chocobo-odyssey": [
     "L'archipel de Coerthas : six lieux et des trésors à picorer",
@@ -151,7 +172,9 @@ window.PHOTOS = {
     "Donjon Mystère : deux chocobos dans le brouillard",
     "Le plateau : dés, Gils et Étoiles de Cristal",
     "Chez le marchand Mog : vendez vos reliques",
-    "La fin : l'abbé Benoît vous attend à la Citadelle"
+    "La fin : l'abbé Benoît vous attend à la Citadelle",
+    "Le Behemoth de Cristal au fond du Donjon Mystère",
+    "La carte et les épreuves de l’abbé Benoît"
   ],
   "porta-fracta-manipulus": [
     "Écran titre : Porta Fracta, Manipulus Fortis",
