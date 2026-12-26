@@ -13,7 +13,7 @@ Comment ajouter un jeu, en modifier un, ou changer une chose dans tous. Les comm
 
 ## 1. Qui contient quoi
 
-- `commun/` : la source unique de `socle.js` (menu Pause, volumes, difficulté, bulles, records), `intro.js` (ouverture) et `tactile.js` (croix et boutons à l'écran). Les jeux en ont une copie.
+- `commun/` : la source unique de `socle.js` (menu Pause, volumes, difficulté, bulles, records), `intro.js` (ouverture), `tactile.js` (croix et boutons à l’écran) et, au choix, `entree.js` (cartons d’entrée des boss, portraits, vibrations). Les jeux en ont une copie.
 - `gabarit/` : un petit jeu complet et jouable, point de départ de tout nouveau jeu.
 - `index.html` : la liste des jeux affichée par le portail (`window.JEUX`).
 - `jeu.json`, dans chaque dépôt de jeu : sa fiche (titre, version, fichiers où figure la version, copies communes, devise).
