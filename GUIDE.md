@@ -44,7 +44,8 @@ Une option nouvelle du socle doit rester facultative : un jeu qui ne la demande 
 4. Faire l'image de partage `img/partage.jpg` (1200x630).
 5. Créer le dépôt public, l'importer sur https://vercel.com/new (« Import », puis « Deploy »).
 6. L'ajouter au portail : une entrée dans `window.JEUX`, au moins quatre photos 1280x720 dans `img/<dossier>/`, leurs légendes dans `img/photos.js`.
-7. `controle`, puis `liste` pour mettre à jour la compétence.
+7. Ajouter deux trophées pour le jeu dans `palmares.js` (`EXPLOITS`), tirés de ses relevés `Salle.add` ou `Salle.best`. Le temps de jeu est compté par le socle, rien à coder.
+8. `controle`, puis `liste` pour mettre à jour la compétence.
 
 Par défaut, un jeu s'écrit en JavaScript simple, sans compilation : on ouvre la page, il tourne. TypeScript et Vite se justifient pour un gros moteur (Secret of Latinus, Veilleurs d'Ambre) ; la fiche porte alors `"compilation": true` et les copies communes vont dans `public/`.
 
