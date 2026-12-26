@@ -3,7 +3,7 @@ window.PHOTOS = {
     "Forge Souterraine : un monstre étourdi, un autre éjecté !",
     "Citadelle des Sables : chevalier et mage en pleine action",
     "Bastion Glacé : le bloc POW renverse tous les monstres",
-    "7 héros, 8 coloris et 6 arènes au choix",
+    "Héros, coloris et arène au choix",
     "Canopée Sauvage : le Gardien frappe sous les briques",
     "Station Orbitale : sauts flottants en apesanteur",
     "Capture du drapeau : J1 file avec le drapeau rubis",

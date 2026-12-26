@@ -4,12 +4,12 @@
 
 | Jeu | Version | Socle | Ouverture | Tactile | Compilé | Devise | Contrôle |
 |---|---|---|---|---|---|---|---|
-| Bataille des Champions | 5.7.0 | oui | non | oui | non | Fortes fortuna adiuvat | en règle |
-| Frater Fortis : Legio Invicta | 1.8.0 | oui | oui | oui | non | In hoc signo vinces | en règle |
-| Cursus Honorum : Ludus Insidiarum | 1.7.0 | oui | oui | oui | non | Per angusta ad augusta | en règle |
-| Turris Invicta : Les Archers du Rempart | 1.5.0 | oui | oui | oui | non | Nisi Dominus custodierit civitatem | en règle |
-| Gladius Arcis : Custodes Civitatis | 1.4.0 | oui | oui | oui | non | Sub umbra alarum tuarum | en règle |
-| Arx Citharoedi : Salus Rockstarii | 1.4.0 | oui | non | oui | non | Sub umbra alarum tuarum | en règle |
+| Bataille des Champions | 5.8.0 | oui | non | oui | non | Fortes fortuna adiuvat | en règle |
+| Frater Fortis : Legio Invicta | 1.9.0 | oui | oui | oui | non | In hoc signo vinces | en règle |
+| Cursus Honorum : Ludus Insidiarum | 1.8.0 | oui | oui | oui | non | Per angusta ad augusta | en règle |
+| Turris Invicta : Les Archers du Rempart | 1.6.0 | oui | oui | oui | non | Nisi Dominus custodierit civitatem | en règle |
+| Gladius Arcis : Custodes Civitatis | 1.5.0 | oui | oui | oui | non | Sub umbra alarum tuarum | en règle |
+| Arx Citharoedi : Salus Rockstarii | 1.5.0 | oui | non | oui | non | Sub umbra alarum tuarum | en règle |
 | Trias Balambiana | 1.5.0 | oui | oui | oui | non | Tempus fugit, virtus manet | en règle |
 | ABYSS BALL : Mare Nostrum | 1.5.0 | oui | oui | oui | non | Duc in altum | en règle |
 | Castrum Aquilae : Le Siège du Mont | 1.1.1 | oui | oui | oui | non | Sub umbra alarum tuarum | en règle |
