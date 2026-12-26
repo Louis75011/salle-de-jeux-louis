@@ -207,9 +207,25 @@
     text-decoration: none;
     cursor: pointer;
   }
+  .bar a[hidden] { display: none; }
   .bar a { background: var(--accent); border-color: var(--accent); color: #0b1020; }
   .bar :focus-visible { outline: 3px solid var(--ink); }
   .local { align-self: center; margin-top: 10px; color: var(--soft); font-size: .8rem; }
+  /* Repères posés sur l'image (à deux, manette, tactile) et ligne du palmarès */
+  .reperes { position: absolute; right: 6px; bottom: 6px; z-index: 2; display: flex; gap: 4px; pointer-events: none; }
+  .reperes span { padding: 2px 7px; font-size: .7rem; font-weight: 700; border-radius: 99px; background: rgba(7, 11, 24, .82); color: var(--ink); }
+  body:not(.compact) .reperes { display: none; }
+  .exploit { margin: 0; color: var(--or); font-size: .8rem; font-weight: 700; }
+  #palmares { width: min(860px, calc(100vw - 20px)); overflow-y: auto; --accent: var(--or); }
+  #palmares h3 { margin: 18px 0 8px; font-size: 1rem; }
+  #palmares .sous { margin: 4px 0; text-align: center; color: var(--soft); font-size: .9rem; }
+  .trophees { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+  .trophee { padding: 8px 10px; border: 2px solid #3a4576; border-radius: 10px; color: var(--soft); font-size: .8rem; }
+  .trophee strong { display: block; color: var(--ink); font-size: .88rem; }
+  .trophee.got { border-color: var(--or); background: #2d3768; }
+  .trophee.got strong { color: var(--or); }
+  #palmares .bar { position: sticky; bottom: -14px; margin: 14px -14px -14px; padding: 12px; background: var(--panel); }
+  #nouveaux { margin: 0 0 18px; padding: 10px 16px; border: 2px solid var(--or); border-radius: 12px; text-align: center; }
   footer { margin-top: 48px; padding-bottom: 12px; color: var(--soft); font-size: .85rem; text-align: center; }
   footer a { color: inherit; }
   footer .signature { margin-top: 28px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
@@ -234,6 +250,7 @@
     <button type="button" class="puce" id="panneau" aria-haspopup="dialog">Trier et filtrer<span class="n" id="actifs"></span></button>
     <input type="search" class="recherche" id="q" placeholder="Rechercher un jeu" aria-label="Rechercher un jeu par son nom ou son simili" autocomplete="off" enterkeyhint="search">
     <button type="button" class="puce mode" id="mode" aria-pressed="false">Affichage : complet</button>
+    <button type="button" class="puce" id="voir-palmares" aria-haspopup="dialog">Palmarès<span class="n" id="nb-trophees"></span></button>
   </div>
   <div class="etat">
     <span id="compte" aria-live="polite"></span>
@@ -241,13 +258,16 @@
   </div>
 </div>
 
+<p id="nouveaux" role="status" hidden></p>
+
 <main class="groupes" id="groupes">
   <noscript><p class="vide">Cette page a besoin de JavaScript pour afficher la liste des jeux.</p></noscript>
 </main>
 
 <footer>
-  Manette : croix ou stick pour choisir, A pour jouer, Y pour la présentation, X pour l'affichage, L1 et R1 pour regrouper, Select pour trier et filtrer.<br>
-  Clavier : flèches pour choisir, / pour chercher, G pour regrouper.<br>
+  Manette : croix ou stick pour choisir, A pour jouer, Y pour la présentation, X pour l'affichage, L1 et R1 pour regrouper, Select pour trier et filtrer, Start pour le palmarès.<br>
+  Clavier : flèches pour choisir, / pour chercher, G pour regrouper, P pour le palmarès.<br>
+  Le temps de jeu et les trophées montent quand on revient d'un jeu par son bouton « Salle de jeux » ; ils restent sur cet appareil.<br>
   Hommages amateurs, gratuits et non officiels, sans lien avec les éditeurs des jeux cités.<br>
   <div class="signature">
     <a class="site" href="https://arx-systema.fr">arx-systema.fr</a>
@@ -272,6 +292,12 @@
   </div>
 </dialog>
 
+<dialog id="palmares" aria-labelledby="palmares-titre">
+  <h2 id="palmares-titre">Palmarès</h2>
+  <div id="palmares-corps"></div>
+  <div class="bar"><button type="button" id="palmares-fermer">Fermer</button></div>
+</dialog>
+
 <dialog id="viewer" aria-labelledby="viewer-title">
   <h2 id="viewer-title"></h2>
   <img id="photo" src="data:," alt="">
@@ -280,6 +306,7 @@
     <button type="button" id="prev">Précédente</button>
     <button type="button" id="next">Suivante</button>
     <a id="play">Jouer</a>
+    <a id="bande" hidden>Bande-annonce</a>
     <button type="button" id="close">Fermer</button>
   </div>
 </dialog>
@@ -305,7 +332,7 @@
 //   ajout     date d'entrée à la salle (AAAA-MM-JJ) ; pour les cinq premiers jeux, le 07/12/2026 (date d'origine non consignée)
 window.JEUX = [
   {
-    dossier: "bataille-champions", url: "https://bataille-champions.vercel.app",
+    dossier: "bataille-champions", bande: true, url: "https://bataille-champions.vercel.app",
     titre: "Bataille des Champions",
     simili: "Simili du mode Bataille de Super Mario, sur Super Nintendo",
     texte: "Frapper le dessous des plateformes pour renverser les monstres. 12 héros, 9 arènes, contre l'IA, à deux ou à distance. Aventure en 9 étapes avec trois boss, Tournoi des Champions et jeux par équipe : course, trésor, drapeaux, roi de la zone. Bande-annonce au menu.",
@@ -313,7 +340,7 @@ window.JEUX = [
     manette: true, clavier: false, tactile: true, ajout: "2026-12-07"
   },
   {
-    dossier: "frater-fortis-legio-invicta", url: "https://frater-fortis-legio-invicta.vercel.app",
+    dossier: "frater-fortis-legio-invicta", bande: true, url: "https://frater-fortis-legio-invicta.vercel.app",
     titre: "Frater Fortis : Legio Invicta",
     simili: "Simili de Broforce, dans une légion romaine",
     texte: "Run-and-gun 2D rétro : 8 héros, 9 niveaux et une arène de survie, neuf boss qui font leur entrée, décors destructibles, fuite en hélicoptère. Bande-annonce au menu.",
@@ -321,7 +348,7 @@ window.JEUX = [
     manette: true, clavier: false, tactile: true, ajout: "2026-12-07"
   },
   {
-    dossier: "cursus-honorum-ludus-insidiarum", url: "https://cursus-honorum-ludus-insidiarum.vercel.app",
+    dossier: "cursus-honorum-ludus-insidiarum", bande: true, url: "https://cursus-honorum-ludus-insidiarum.vercel.app",
     titre: "Cursus Honorum : Ludus Insidiarum",
     simili: "Simili d'Ultimate Chicken Horse, dans la Rome des honneurs",
     texte: "Poser pièges et ponts à tour de rôle, puis courir au drapeau. Dix niveaux vivants, des Thermes au Rubicon, la règle du « Trop facile », des IA à trois niveaux, jusqu'à quatre joueurs sur un écran. Bande-annonce au menu.",
@@ -329,7 +356,7 @@ window.JEUX = [
     manette: true, clavier: true, tactile: true, ajout: "2026-12-10"
   },
   {
-    dossier: "turris-invicta", url: "https://turris-invicta.vercel.app",
+    dossier: "turris-invicta", bande: true, url: "https://turris-invicta.vercel.app",
     titre: "Turris Invicta : Les Archers du Rempart",
     simili: "Simili de TowerFall Ascension, sur les remparts de Rome",
     texte: "Archers sur une arène sans bords : trois flèches au carquois, rebond sur les murs, esquive, flèches rattrapées au vol. Aventure de quinze étages en deux mondes avec trois boss, duels jusqu'à quatre dans dix-huit arènes, armurerie à écus. Bande-annonce au menu.",
@@ -337,7 +364,7 @@ window.JEUX = [
     manette: true, clavier: true, tactile: true, ajout: "2026-12-10"
   },
   {
-    dossier: "gladius-arcis", url: "https://gladius-arcis-custodes-civitatis.vercel.app",
+    dossier: "gladius-arcis", bande: true, url: "https://gladius-arcis-custodes-civitatis.vercel.app",
     titre: "Gladius Arcis : Custodes Civitatis",
     simili: "Simili de Thy Sword, à la défense de la Citadelle",
     texte: "Glaive, bouclier et arc : trois ordres, deux actes et quatorze étapes avec salles au choix, des boss et quatre Lices d'Honneur en duel ou en survie. Armurier entre les étapes. Bande-annonce au menu.",
@@ -345,7 +372,7 @@ window.JEUX = [
     manette: true, clavier: true, tactile: true, ajout: "2026-12-13"
   },
   {
-    dossier: "arx-citharoedi-salus-rockstarii", url: "https://arx-citharoedi-salus-rockstarii.vercel.app",
+    dossier: "arx-citharoedi-salus-rockstarii", bande: true, url: "https://arx-citharoedi-salus-rockstarii.vercel.app",
     titre: "Arx Citharoedi : Salus Rockstarii",
     simili: "Simili de Rogue Star Rescue, en vue de haut 3D",
     texte: "Défendre deux réacteurs au tir, aux cartes et en tourelles : mode Action en temps réel ou mode Stratégie au tour par tour, quatre héros, cinq arènes, des boss annoncés et un assaut sans fin. Un ou deux héros sur un écran. Bande-annonce au menu.",
@@ -459,6 +486,7 @@ window.JEUX = [
 ];
 // FIN DE LA LISTE DES JEUX (ajouter chaque nouveau jeu juste avant la ligne "];")
 </script>
+<script src="palmares.js"></script>
 <script>
 (function () {
   'use strict';
@@ -602,8 +630,17 @@ window.JEUX = [
     const tags = el('div', { class: 'tags' });
     tags_of(g).forEach((tag) => tags.appendChild(el('span', null, tag)));
     body.appendChild(tags);
+    const exploit = window.Palmares ? window.Palmares.line(g) : '';
+    if (exploit) body.appendChild(el('p', { class: 'exploit' }, exploit));
     body.appendChild(el('div', { class: 'play' }, 'Jouer'));
-    card.appendChild(art);
+    const holder = el('div', { style: 'position:relative' });
+    const marks = el('div', { class: 'reperes' });
+    [[g.joueurs[1] >= 2, 'À deux'], [g.manette, 'Manette'], [g.tactile, 'Tactile']].forEach(([on, label]) => {
+      if (on) marks.appendChild(el('span', null, label));
+    });
+    holder.appendChild(art);
+    holder.appendChild(marks);
+    card.appendChild(holder);
     card.appendChild(body);
     li.appendChild(card);
     li.appendChild(el('button', {
@@ -797,6 +834,10 @@ window.JEUX = [
     viewer.style.setProperty('--accent', button.parentElement.style.getPropertyValue('--accent'));
     document.getElementById('viewer-title').textContent = card.querySelector('h3').textContent;
     document.getElementById('play').href = card.href;
+    const game = JEUX.find((g) => g.dossier === shown);
+    const trailer = document.getElementById('bande');
+    trailer.hidden = !(game && game.bande);
+    if (!trailer.hidden) trailer.href = game.url + '/?bande=1';
     show_photo(0);
     viewer.showModal();
     document.getElementById('next').focus();
@@ -921,6 +962,49 @@ window.JEUX = [
     }
   }
 
+  // ---- Palmarès : temps de jeu et trophées réunis ----
+  const palmares = document.getElementById('palmares');
+  const voir_palmares = document.getElementById('voir-palmares');
+  function trophy_grid(list) {
+    const grid = el('div', { class: 'trophees' });
+    list.forEach((trophy) => {
+      const box = el('div', { class: trophy.got ? 'trophee got' : 'trophee' });
+      box.appendChild(el('strong', null, (trophy.got ? '★ ' : '☆ ') + trophy.nom));
+      box.appendChild(el('span', null, trophy.texte));
+      grid.appendChild(box);
+    });
+    return grid;
+  }
+  function open_palmares() {
+    if (!window.Palmares || palmares.open) return;
+    const sum = window.Palmares.summary();
+    const body = document.getElementById('palmares-corps');
+    body.textContent = '';
+    body.appendChild(el('p', { class: 'sous' }, sum.time + ' de jeu · ' + sum.seen + (sum.seen > 1 ? ' jeux essayés sur ' : ' jeu essayé sur ') + sum.count + ' · ' + sum.got + ' trophées sur ' + sum.total));
+    if (!sum.seen) body.appendChild(el('p', { class: 'sous' }, 'Jouez, puis revenez par le bouton « Salle de jeux » du jeu pour remplir le palmarès.'));
+    body.appendChild(el('h3', null, 'La salle'));
+    body.appendChild(trophy_grid(sum.hall));
+    sum.games.forEach((entry) => {
+      body.appendChild(el('h3', null, entry.g.titre + ' · ' + window.Palmares.duration(entry.own.t)));
+      body.appendChild(trophy_grid(entry.list));
+    });
+    palmares.showModal();
+    palmares.scrollTop = 0;
+    document.getElementById('palmares-fermer').focus({ preventScroll: true });
+  }
+  if (window.Palmares) {
+    document.getElementById('nb-trophees').textContent = window.Palmares.summary().got || '';
+    const fresh = window.Palmares.fresh;
+    if (fresh && fresh.length) {
+      const notice = document.getElementById('nouveaux');
+      notice.textContent = (fresh.length > 1 ? 'Nouveaux trophées : ' : 'Nouveau trophée : ') + fresh.join(', ') + '.';
+      notice.hidden = false;
+    }
+  } else voir_palmares.hidden = true;
+  voir_palmares.addEventListener('click', open_palmares);
+  document.getElementById('palmares-fermer').addEventListener('click', () => palmares.close());
+  palmares.addEventListener('click', (event) => { if (event.target === palmares) palmares.close(); });
+
   // ---- Navigation au clavier et à la manette ----
   function move(step) {
     navigated = true;
@@ -980,9 +1064,10 @@ window.JEUX = [
       }
       return;
     }
-    if (tri_dialog.open) return;
+    if (tri_dialog.open || palmares.open) return;
     if (event.altKey || event.ctrlKey || event.metaKey || typing(event.target)) return;
     if (event.key === '/') { event.preventDefault(); search.focus(); return; }
+    if (event.key === 'p' || event.key === 'P') { open_palmares(); return; }
     if (event.key === 'g' || event.key === 'G') { cycle_group(event.shiftKey ? -1 : 1); return; }
     if (in_bar(event.target)) return;
     const action = KEY_ACTIONS[event.key];
@@ -1025,7 +1110,8 @@ window.JEUX = [
       mode: button(2),
       prev_group: button(4),
       next_group: button(5),
-      select: button(8)
+      select: button(8),
+      start: button(9)
     };
     const pressed = (key) => previous && state_pad[key] && !previous[key];
     if (viewer.open) {
@@ -1033,6 +1119,7 @@ window.JEUX = [
       if (pressed('ArrowRight')) show_photo(1);
       if (pressed('ok')) document.getElementById('play').click();
       else if (pressed('back') || pressed('info')) viewer.close();
+      else if (pressed('mode') && !document.getElementById('bande').hidden) document.getElementById('bande').click();
     } else if (tri_dialog.open) {
       // Fenêtre Trier et filtrer : la croix passe d'une puce à la suivante, A l'active, B ou Select la referme.
       if (pressed('ArrowLeft') || pressed('ArrowUp')) bar_move(-1, '#tri');
@@ -1041,7 +1128,13 @@ window.JEUX = [
       if (pressed('prev_group')) cycle_group(-1);
       if (pressed('next_group')) cycle_group(1);
       if (pressed('back') || pressed('select')) tri_dialog.close();
+    } else if (palmares.open) {
+      // Palmarès : la croix fait défiler, A, B ou Start referment.
+      if (state_pad.ArrowUp) palmares.scrollTop -= 14;
+      if (state_pad.ArrowDown) palmares.scrollTop += 14;
+      if (pressed('ok') || pressed('back') || pressed('start')) palmares.close();
     } else if (previous) {
+      if (pressed('start')) { open_palmares(); previous = state_pad; return; }
       if (pressed('mode')) mode.click();
       if (pressed('prev_group')) cycle_group(-1);
       if (pressed('next_group')) cycle_group(1);
